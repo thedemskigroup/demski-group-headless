@@ -83,14 +83,14 @@ export const prerender = true;
     .ai-software-page .logo img { height: 42px; }
     .ai-software-page nav { gap: 28px; }
     .ai-software-page nav a, .ai-software-page .nav-trigger { font-size: 15px; font-weight: 500; }
-    .ai-software-page .nav-dropdown-menu { width: 320px; top: calc(100% + 14px); box-shadow: 0 4px 18px rgba(0,0,0,0.18); }
+    .ai-software-page .nav-dropdown-menu { width: 320px; top: calc(100% + 14px); box-shadow: 0 0 10px rgba(0,0,0,0.26); }
     .ai-software-page .nav-dropdown-menu a { padding: 12px 16px; font-size: 14px; font-weight: 400; }
     .ai-software-page .btn-cta, .ai-software-page .footer-cta-btn { background: var(--orange) !important; border-color: var(--orange); border-radius: 6px; font-size: 15px !important; padding: 11px 18px !important; }
     .aisd-page { overflow-x: clip; }
     .aisd-section { max-width: var(--max); margin: 0 auto; padding: 60px 55px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 15px; font-family: 'Outfit', sans-serif; line-height: 1.2; font-weight: 500; margin: 0 0 20px; }
     .eyebrow::before { content: ''; width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; transform: rotate(45deg); flex-shrink: 0; }
-    .hero { position: relative; max-width: 100%; min-height: 595px; margin-left: 50px; margin-right: 50px; padding-top: 112px; padding-bottom: 80px; padding-left: 113px; padding-right: 80px; background: linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.22) 100%), url('/solutions/ai-software-development/business-team-hand-project-manager-working-and-upd-2024-12-19-15-46-33-utc-scaled.jpg') center center / cover no-repeat; color: #fff; display: flex; align-items: flex-start; justify-content: flex-start; border-radius: 24px; overflow: hidden; }
+    .hero { position: relative; max-width: 100%; min-height: 595px; margin-left: 50px; margin-right: 50px; padding-top: 112px; padding-bottom: 80px; padding-left: 113px; padding-right: 80px; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/solutions/ai-software-development/business-team-hand-project-manager-working-and-upd-2024-12-19-15-46-33-utc-scaled.jpg') center center / cover no-repeat; color: #fff; display: flex; align-items: flex-start; justify-content: flex-start; border-radius: 24px; overflow: hidden; }
     .hero-content { flex: 0 1 760px; }
     .hero .eyebrow { color: #FFFFFF; font-size: 18px; font-family: 'Outfit', sans-serif; margin-bottom: 20px; }
     .hero .eyebrow::before { border-color: rgba(255,255,255,0.70); }
@@ -241,9 +241,11 @@ export const prerender = true;
     .testimonial blockquote { font-weight: 200; color: #282828; line-height: 1.5; }
     .why-card-img-frame img { height: 500px; }
     .why-card-body { align-items: center; justify-content: flex-start; padding: 24px 0 0; }
-    .case-card { border-radius: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.26); }
+    .case-card { border-radius: 25px; box-shadow: 0 0 10px rgba(0,0,0,0.26); }
+    .case-card:hover { box-shadow: 0 0 20px rgba(0,0,0,0.5); }
     .case-card:not(.featured) .case-link { color: #282828; }
-    .case-card.featured { background: #282828 url('/solutions/ai-software-development/0121-scaled-e1746198606628.jpg') 50% 0 / auto no-repeat; }
+    /* Dev: 50%-opacity rgba(40,40,40,.88) overlay on the photo (= .44), and no shadow on the featured card */
+    .case-card.featured, .case-card.featured:hover { background: linear-gradient(rgba(40,40,40,0.44), rgba(40,40,40,0.44)), #282828 url('/solutions/ai-software-development/0121-scaled-e1746198606628.jpg') 50% 0 / auto no-repeat; box-shadow: none; }
     .case-card.featured .case-tag { background: #021428; }
     .case-card .case-link { gap: 25px; padding: 5px 10px; line-height: 16px; }
     .case-card .case-link svg { flex: none; }
@@ -308,7 +310,7 @@ export const prerender = true;
       .case-card.featured p { margin: 0 0 16px; }
       /* Second measuring pass against the WordPress page at 1440px and 1712px. */
       .hero { border-radius: 25px; }
-      .aisd-section.media-accordion { grid-template-columns: calc(30.15vw - 127px) 1fr; }
+      .aisd-section.media-accordion { grid-template-columns: calc(30.15vw - 122.5px) 1fr; }
       .feature-image { width: 100%; }
       .acc-icon-box svg { width: 19px; height: 19px; color: #ededed; }
       .acc-toggle { color: #333; padding-right: 21px; }
@@ -343,7 +345,8 @@ export const prerender = true;
       .testimonial-footer p { line-height: 24px; }
       .testimonial-footer .text-link { display: inline-flex; align-items: center; gap: 25px; padding: 5px 10px; line-height: 16px; }
       .testi-fraction { margin-top: 10px; font-size: 18px; line-height: 27px; color: #000; }
-      .why-card { width: calc(28.31vw - 81.6px); background: #021428; }
+      .why-card { width: calc(28.31vw - 77.1px); background: #021428; }
+      .why-card-img-frame img { border-radius: 10px; }
       .why-card .button-light, .button-light { padding: 15px 20px; line-height: 20px; gap: 15px; min-height: 0; }
       .button-light .btn-icon-box { width: 20px; height: 20px; }
       .case-card:not(.featured) img { width: auto; height: 96px; max-width: 100%; max-height: 96px; }
@@ -472,7 +475,8 @@ export const prerender = true;
     @media (min-width: 1201px) {
       /* Contact section: this page only, box values measured from the WordPress page. */
       .ai-software-page .shared-contact { background-color: #021428; }
-      .ai-software-page .shared-contact-inner { grid-template-columns: 1fr calc(34.95vw - 121px); max-width: none; min-height: 0; padding: 35px 175px 35px 185px; box-sizing: border-box; }
+      .ai-software-page .shared-contact { margin-bottom: 75px; } /* dev's contact container has 75px bottom padding before the footer */
+      .ai-software-page .shared-contact-inner { grid-template-columns: 1fr calc(34.95vw - 116px); max-width: none; min-height: 0; padding: 35px 175px 35px 185px; box-sizing: border-box; }
       .ai-software-page .shared-contact-left { padding: 50px 25px 0 0; display: flex; flex-direction: column; justify-content: center; }
       .ai-software-page .shared-contact-left h2 { font-size: 46px; line-height: 1.26; margin: 0 0 -1px; white-space: normal; }
       .ai-software-page .shared-contact-form { gap: 45px; max-width: 535px; }
