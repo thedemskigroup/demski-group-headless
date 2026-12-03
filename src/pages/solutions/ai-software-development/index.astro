@@ -57,7 +57,6 @@ export const prerender = true;
   pageClass="ai-software-page"
 >
   <link rel="preload" href={heroImage} as="image" slot="head" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300&display=swap" slot="head" />
 
   <style slot="head">
     .ai-software-page {
@@ -195,7 +194,12 @@ export const prerender = true;
     .contact-right-img { width: 100%; height: 220px; object-fit: cover; object-position: center top; display: block; margin-top: 0; margin-bottom: 26px; border-radius: 16px 16px 22px 22px; transform: translateY(-50px); }
     .ai-software-page footer { margin-top: 0; position: relative; z-index: 1; }
     /* ── Matched to the WordPress AI Software Development page ── */
-    .hero { min-height: 498px; }
+    .hero { min-height: 500px; padding-top: 110px; padding-left: 110px; }
+    .hero .eyebrow { line-height: 1.5; margin-bottom: 20px; }
+    .hero h1 { margin-bottom: 36px; }
+    .hero p { margin-bottom: 36px; }
+    .hero-btn { padding: 15px 20px; line-height: 20px; gap: 15px; }
+    .hero-btn .btn-icon-box { width: 20px; height: 20px; }
     .hero-badges { top: 50%; transform: translateY(-50%); gap: 20px; }
     .hero-badges img { width: min(198px, calc(12.9vw - 53px)); height: 150px; }
     .intro-grid .copy, .intro-grid .copy li { line-height: 1.5; }
@@ -210,7 +214,8 @@ export const prerender = true;
     .acc-toggle { width: auto; height: auto; border: none; border-radius: 0; padding-right: 18px; font-size: 20px; font-weight: 400; color: #282828; }
     .acc-toggle.fa-square-plus::before, .acc-item.active .acc-toggle.fa-square-plus::before { content: "\f0fe"; }
     .acc-item.active .acc-toggle { visibility: hidden; background: none; }
-    .acc-body { max-width: none; padding: 25px; font-size: 18px; line-height: 1.5; color: #000; }
+    .acc-body { max-width: none; padding: 25px 25px 43px; font-size: 18px; line-height: 1.5; color: #000; }
+    .acc-item.active { margin-bottom: 6px; }
     .service-card .step-icon { display: block; width: 50px; height: 50px; margin-bottom: 10px; color: #0154b1; }
     .service-card h3 { font-weight: 400; line-height: 1.2; }
     .service-card p { line-height: 1.5; }
@@ -227,6 +232,19 @@ export const prerender = true;
     .case-card.featured .case-tag { background: #021428; }
     .case-card.featured .case-link { color: #fff; padding-bottom: 4px; border-bottom: 2px solid #fff; }
     .case-card.featured img { width: 410px; max-width: 100%; height: auto; max-height: none; margin: 30px 0 16px; }
+    /* Body text font. The WordPress page only manages to load Outfit at 600, so all lighter
+       text there renders in the browser's sans-serif (Helvetica). Headings and bold links stay Outfit. */
+    .aisd-page .eyebrow, .aisd-page .hero p, .aisd-page .hero-btn, .aisd-page .button-light,
+    .aisd-page .copy, .aisd-page .copy p, .aisd-page .copy li,
+    .aisd-page .acc-title, .aisd-page .acc-body,
+    .aisd-page .service-card h3, .aisd-page .service-card p,
+    .aisd-page .why-copy > p, .aisd-page .testimonial blockquote, .aisd-page .testimonial-footer p, .aisd-page .testi-fraction,
+    .aisd-page .case-intro, .aisd-page .case-card p,
+    .ai-software-page .shared-contact input, .ai-software-page .shared-contact textarea, .ai-software-page .scf-submit,
+    .ai-software-page .scr-label, .ai-software-page .scr-text, .ai-software-page .scr-author span, .ai-software-page .scr-fraction-text {
+      font-family: Helvetica, Arial, sans-serif;
+    }
+    .aisd-page .hero-btn, .aisd-page .button-light { font-weight: 400; }
     @media (min-width: 1201px) {
       /* Fixed 160px / 175px viewport insets; columns scale with the viewport like the Elementor layout. */
       .aisd-section:not(.hero) { max-width: none; padding-left: 160px; padding-right: 175px; }
@@ -240,6 +258,7 @@ export const prerender = true;
       .services-grid-section .section-title { max-width: calc(100% - 200px); }
       .service-grid { grid-template-columns: 1fr 1fr; gap: 20px; padding-left: 0; }
       .service-grid .service-card { min-height: 250px; }
+      .service-grid .service-card:last-child:nth-child(odd) { min-height: 0; }
       .service-grid .service-card:nth-child(odd) { padding-left: 0; }
       .why-section-wrap { margin: 50px; }
       .why-copy { padding-left: 110px; padding-right: calc(28.47vw + 91px); }
@@ -248,6 +267,20 @@ export const prerender = true;
       .why-card-img-frame { padding: 0; }
       .case-section .section-title, .case-intro { max-width: calc(49.9vw - 165px); }
       .case-section .section-title { line-height: 1.04; }
+      /* Vertical rhythm measured from the WordPress page at 1695px. */
+      .aisd-section.intro-grid { padding-top: 150px; padding-bottom: 75px; }
+      .intro-grid .copy p, .intro-grid .copy ul { margin-bottom: 16px; }
+      .aisd-section.media-accordion { padding-top: 85px; padding-bottom: 85px; }
+      .feature-image { height: 700px; }
+      .accordion-copy .section-title { margin-bottom: 76px; }
+      .aisd-section.services-grid-section { padding-top: 75px; padding-bottom: 75px; }
+      .why-section-wrap { margin: 75px 50px; }
+      .why-copy { padding-top: 59px; padding-bottom: 61px; }
+      .testimonial { margin-top: 37px; }
+      .aisd-section.case-section { padding-top: 90px; padding-bottom: 75px; }
+      .case-section .section-title { margin-bottom: 20px; }
+      .case-intro { margin-bottom: 67px; }
+      .case-grid { gap: 20px; }
     }
     @media (max-width: 1200px) {
       .why-card { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: 16px 0 0; padding-bottom: 24px; }
