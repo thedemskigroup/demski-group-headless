@@ -55,7 +55,22 @@ export const prerender = true;
   title="Custom AI Software Development Services"
   description="Custom AI software development from the Demski Group: machine learning, NLP, computer vision, and intelligent automation built around your data and systems."
   pageClass="ai-software-page"
+  chatbot={false}
 >
+  <!-- LeadTrap chatbot (Erin), the same snippet and partner ID as the WordPress dev page. Replaces the site's Alex widget on this page only. -->
+  <link rel="dns-prefetch" href="https://app.leadtrap.ai" slot="head" />
+  <script is:inline slot="head">
+    ;(function (leadtrap) {
+      (window.leadtrap) || (window.leadtrap = {});
+      document.head.appendChild(
+        (function (s) {
+          s.src = 'https://app.leadtrap.ai/platform/script?partner_id=' + leadtrap;
+          s.async = true;
+          return s;
+        })(document.createElement('script'))
+      );
+    })('ca3bcd02-c925-48d7-b74c-30cb542354f7');
+  </script>
   <link rel="preload" href={heroImage} as="image" slot="head" />
 
   <style slot="head">
