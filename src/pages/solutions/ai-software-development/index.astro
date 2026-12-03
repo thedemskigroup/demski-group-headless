@@ -1,0 +1,459 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ContactSection from '../../../components/ContactSection.astro';
+
+const assetBase = '/solutions/sales-lead-tracking-tools';
+
+const pageAssets = '/solutions/ai-software-development';
+const heroImage = `${pageAssets}/business-team-hand-project-manager-working-and-upd-2024-12-19-15-46-33-utc-scaled.jpg`;
+
+const benefits = [
+  ['fa-table-cells-large', 'Built Around Your Data and Workflows', 'Off-the-shelf AI tools are designed for a generic company. Custom AI is trained on your data and shaped around your processes, so it delivers answers and automations that actually fit how your team works.'],
+  ['fa-square-check', 'Seamless Integration With Your Systems', 'We connect AI directly to the CRMs, ERPs, databases, and line-of-business applications you already use, so insights show up where your team works instead of in yet another dashboard.'],
+  ['fa-layer-group', 'Security and Compliance From Day One', 'Sensitive data stays protected. We build in access controls, audit trails, and privacy safeguards that support regulations like HIPAA and GDPR, which makes custom AI a fit for healthcare, finance, and other regulated industries.'],
+  ['fa-laptop-code', 'Scalable as Your Business Grows', 'Our solutions are architected to handle more users, more data, and new use cases over time, so your AI investment keeps paying off as your business evolves.'],
+  ['fa-square-check', 'Full Ownership, No Vendor Lock-In', 'You own the code, the models, and the data pipelines we build. No per-seat AI licensing surprises and no waiting on someone else’s product roadmap.']
+];
+
+const steps = [
+  ['fa-chess-knight', 'Step 1: Discovery & Use-Case Definition', 'We work with your team to pinpoint the business problem, define what success looks like, and identify where AI can deliver the biggest return.'],
+  ['fa-laptop-code', 'Step 2: Data Assessment & Architecture', 'We evaluate the quality and availability of your data, then design the pipelines, storage, and system architecture your AI solution needs to perform reliably.'],
+  ['fa-comments', 'Step 3: Model Development & Prototyping', 'We train, test, and refine models, whether that is machine learning, natural language processing, or computer vision, and share working prototypes early so you can give feedback before full build-out.'],
+  ['fa-bezier-curve', 'Step 4: Integration & Deployment', 'We embed the AI into your applications and connect it to your existing systems, with security, access controls, and human review built in where it matters.'],
+  ['fa-gauge-high', 'Step 5: Monitoring & Continuous Improvement', 'After launch, we monitor accuracy and performance, retrain models as your data changes, and keep improving the system so it delivers more value over time.']
+];
+
+const cases = [
+  { tag: 'Biotechnology', name: 'BIOPAC Systems, Inc.', description: 'The Demski Group successfully delivered a scalable and efficient web application for Biopac, enabling users to perform and track scientific studies online.', image: 'Biopac-white.png', tone: 'dark', link: '/our-clients/biopac' },
+  { tag: 'Sports', name: 'Impact Team Tennis', description: '', image: 'ImpactTennis-e1744403805766.png', tone: 'green', link: '/our-clients/impact-team-tennis/' },
+  { tag: 'Health & Wellness', name: 'Prefusion Health', description: '', image: 'PrefusionHealth.png', tone: 'purple', link: '/our-clients/prefusion-health/' },
+  { tag: 'Insurance', name: 'Adaptrack', description: '', image: 'ADAPTRACK.png', tone: 'rose', link: '' },
+  { tag: 'Retail', name: 'Zoomifi', description: '', image: 'Zoomifi-2-e1744403389524.png', tone: 'pink', link: '/our-clients/zoomifi/' },
+  { tag: 'Real Estate', name: 'Property Gauge', description: '', image: 'PropertyGauge.png', tone: 'sky', link: '/our-clients/property-gauge/' },
+  { tag: 'Energy & Utilities', name: 'Corning', description: '', image: 'Corning-e1744401647484.png', tone: 'yellow', link: '/our-clients/corning-glass/' },
+  { tag: 'Logistics', name: 'Bite', description: '', image: 'Bite-e1746208787498.png', tone: 'violet', link: '/our-clients/bite/' },
+  { tag: 'Manufacturing', name: 'Saputo', description: '', image: 'Saputo.png', tone: 'sand', link: '' }
+];
+export const prerender = true;
+---
+
+<Layout
+  title="Custom AI Software Development Services"
+  description="Custom AI software development from the Demski Group: machine learning, NLP, computer vision, and intelligent automation built around your data and systems."
+  pageClass="ai-software-page"
+>
+  <link rel="preload" href={heroImage} as="image" slot="head" />
+
+  <style slot="head">
+    .ai-software-page {
+      --blue: #005cb9; --orange: #f09300; --ink: #282828; --muted: #f0f0f0; --navy: #001629; --max: 1850px;
+      font-family: 'Outfit', sans-serif; color: var(--ink);
+    }
+    .ai-software-page .top-bar { background: var(--blue); min-height: 34px; padding: 6px 20px; font-size: 16px; line-height: 1; font-weight: 500; }
+    .ai-software-page header { box-shadow: none; padding: 13px 176px 11px 50px; align-items: center; }
+    .ai-software-page .logo img { height: 42px; }
+    .ai-software-page nav { gap: 28px; }
+    .ai-software-page nav a, .ai-software-page .nav-trigger { font-size: 15px; font-weight: 500; }
+    .ai-software-page .nav-dropdown-menu { width: 320px; top: calc(100% + 14px); box-shadow: 0 4px 18px rgba(0,0,0,0.18); }
+    .ai-software-page .nav-dropdown-menu a { padding: 12px 16px; font-size: 14px; font-weight: 400; }
+    .ai-software-page .btn-cta, .ai-software-page .footer-cta-btn { background: var(--orange) !important; border-color: var(--orange); border-radius: 6px; font-size: 15px !important; padding: 11px 18px !important; }
+    .aisd-page { overflow-x: clip; }
+    .aisd-section { max-width: var(--max); margin: 0 auto; padding: 60px 55px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 15px; font-family: 'Outfit', sans-serif; line-height: 1.2; font-weight: 500; margin: 0 0 20px; }
+    .eyebrow::before { content: ''; width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; transform: rotate(45deg); flex-shrink: 0; }
+    .hero { position: relative; max-width: 100%; min-height: 595px; margin-left: 50px; margin-right: 50px; padding-top: 112px; padding-bottom: 80px; padding-left: 113px; padding-right: 80px; background: linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.22) 100%), url('/solutions/ai-software-development/business-team-hand-project-manager-working-and-upd-2024-12-19-15-46-33-utc-scaled.jpg') center center / cover no-repeat; color: #fff; display: flex; align-items: flex-start; justify-content: flex-start; border-radius: 24px; overflow: hidden; }
+    .hero-content { flex: 0 1 760px; }
+    .hero .eyebrow { color: #FFFFFF; font-size: 18px; font-family: 'Outfit', sans-serif; margin-bottom: 20px; }
+    .hero .eyebrow::before { border-color: rgba(255,255,255,0.70); }
+    .hero h1 { max-width: 760px; margin: 0 0 20px; font-size: clamp(40px, 4.2vw, 60px); font-weight: 600; line-height: 1.26; letter-spacing: -0.5px; color: #fff; }
+    .hero p { max-width: 397px; margin: 0 0 20px 100px; font-size: 16px; font-family: 'Outfit', sans-serif; font-weight: 400; line-height: 1.5; color: #FFFFFF; }
+    .hero-btn { display: inline-flex; align-items: center; gap: 12px; background: #f0f0f0; color: #1a1a1a; padding: 14px 26px; border-radius: 10px; font-size: 20px; font-weight: 400; margin-left: 100px; text-decoration: none; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease; white-space: nowrap; }
+    .hero-btn:hover { transform: translateY(-2px); background: #0154b1; color: #fff; }
+    .hero-btn i { font-size: 14px; }
+    .btn-icon-box { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: transparent; border-radius: 7px; border: none; box-shadow: none; flex-shrink: 0; transition: background 0.2s ease, box-shadow 0.2s ease; }
+    .btn-icon-box i { font-size: 13px; color: inherit; transition: color 0.2s ease; }
+    .hero-btn:hover .btn-icon-box i { color: #fff; }
+    .hero-badges { position: absolute; top: 197px; right: 125px; display: flex; flex-direction: column; align-items: flex-end; gap: 39px; }
+    .hero-badges img { width: 131px; height: auto; object-fit: contain; display: block; }
+    .button-light { display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 6px; text-decoration: none; line-height: 1; transition: transform 0.2s ease; }
+    .button-light:hover { transform: translateY(-3px); }
+    .intro-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 100px; align-items: center; min-height: 340px; }
+    .section-title { margin: 0; color: #1b1c1d; font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; line-height: 1.26; letter-spacing: 0; }
+    .intro-grid .section-title { max-width: 500px; font-size: clamp(33px, 3.5vw, 50px); font-family: 'Outfit', sans-serif; margin-left: 5%; }
+    .copy { color: #282828; font-size: 16px; line-height: 1.65; }
+    .copy p { margin: 0 0 18px; }
+    .copy ul { margin: 10px 0 18px 20px; padding: 0; }
+    .copy li { margin-bottom: 8px; color: #282828; font-size: 16px; line-height: 1.65; list-style: disc; }
+    .media-accordion { display: grid; grid-template-columns: calc(31% - 20px) 1fr; gap: 60px; align-items: stretch; padding-top: 60px; padding-bottom: 60px; }
+    .media-accordion .feature-image { order: -1; }
+    .feature-image { width: 100%; height: 680px; min-height: unset; max-height: unset; border-radius: 25px; object-fit: cover; object-position: center; display: block; }
+    .accordion-copy { padding-top: 4px; }
+    .acc-eyebrow { font-size: 18px; font-family: 'Outfit', sans-serif; color: #0154B1; }
+    .accordion-copy .section-title { max-width: 900px; margin-bottom: 55px; font-size: clamp(28px, 3.2vw, 46px); }
+    .acc-list { width: 100%; }
+    .acc-item { border-bottom: 1px solid rgba(2, 20, 40, 0.35); }
+    .acc-btn { width: 100%; display: grid; grid-template-columns: 56px 1fr 22px; gap: 16px; align-items: center; min-height: 62px; padding: 6px 0; cursor: pointer; background: transparent; border: none; text-align: left; font-family: inherit; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
+    .acc-icon-box { width: 56px !important; min-width: 56px !important; height: 46px !important; border-radius: 10px; display: flex !important; align-items: center; justify-content: center; background-color: #005cb9 !important; color: #ffffff !important; font-size: 18px; box-sizing: border-box; flex-shrink: 0; }
+    .acc-icon-box i { color: #ffffff !important; font-size: 18px !important; display: block; }
+    .acc-title { font-size: 20px; font-weight: 500; line-height: 1.3; color: #1b1c1d; }
+    .acc-toggle { justify-self: end; width: 22px; height: 22px; border: 1.5px solid #0f1720; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 300; color: #0f1720; flex-shrink: 0; transition: background 0.2s, color 0.2s, border-color 0.2s; line-height: 1; }
+    .acc-toggle::before { content: '+'; }
+    .acc-item.active .acc-toggle { background: #005cb9; border-color: #005cb9; color: #fff; }
+    .acc-item.active .acc-toggle::before { content: '−'; }
+    .acc-panel { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; }
+    .acc-item.active .acc-panel { max-height: 400px; }
+    .acc-body { max-width: 900px; padding: 12px 0 20px 78px; font-size: 16px; line-height: 1.65; color: #333; }
+    .services-grid-section { display: grid; grid-template-columns: 31% 1fr; gap: 50px; padding-top: 50px; padding-bottom: 50px; }
+    .services-grid-section .section-title { max-width: 430px; font-size: 46px; color: #1b1c1d; font-family: 'Outfit', sans-serif; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 70px; padding-left: 100px; }
+    .service-grid .service-card:nth-child(odd) { padding-left: 10px; }
+    .service-card i { display: block; margin-bottom: 14px; color: #005cb9; font-size: 28px; line-height: 1; }
+    .service-card h3 { margin: 0 0 10px; font-size: 25px; font-weight: 500; line-height: 1.3; color: #282828; font-family: 'Outfit', sans-serif; }
+    .service-card p { margin: 0; color: #000; font-size: 16px; line-height: 1.55; }
+    .why-section-wrap { position: relative; padding: 0; margin: 50px 100px; }
+    .why-section { display: block; border-radius: 22px; overflow: hidden; background-color: #f0f0f0; }
+    .why-copy { flex: 1; min-width: 0; padding: 56px 56px 52px; }
+    .why-copy .eyebrow { color: #005cb9; margin-bottom: 16px; }
+    .why-copy .section-title { margin-bottom: 26px; font-size: clamp(33px, 3.85vw, 55px); font-weight: 600; }
+    .why-copy > p { color: #111; font-size: 16px; line-height: 1.7; margin-bottom: 10px; max-width: 830px; }
+    .testimonial { margin-top: 30px; padding-left: 18px; border-left: 3px solid #001629; }
+    .testimonial h3 { margin: 0 0 18px; font-size: clamp(22px, 2.2vw, 33px); font-weight: 600; line-height: 1.25; color: #1b1c1d; }
+    .quote-mark { color: #005cb9; font-size: 26px; line-height: 1; margin-bottom: 14px; letter-spacing: -3px; }
+    .testimonial blockquote { margin: 0 0 30px; max-width: 1040px; color: #282828; font-size: 25px; font-weight: 400; font-family: 'Outfit', sans-serif; line-height: 1.65; }
+    .testimonial-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-top: 4px; }
+    .testimonial-footer p { margin: 0; font-size: 16px; line-height: 1.55; color: #333; }
+    .testi-fraction { text-align: center; font-size: 16px; color: #888; margin-top: 22px; }
+    .text-link { color: #282828; text-decoration: none; font-weight: 600; white-space: nowrap; font-size: 16px; }
+    .why-card { position: absolute; top: -14px; right: 0; bottom: -14px; width: 355px; margin: 14px 0 14px 14px; background-color: #001629 !important; color: #ffffff; display: flex; flex-direction: column; border-radius: 20px; z-index: 2; }
+    .why-card-img-frame { padding: 24px 22px 16px; flex-shrink: 0; }
+    .why-card-img-frame img { width: 100%; height: 420px; object-fit: cover; object-position: center top; border-radius: 16px; display: block; }
+    .why-card-body { padding: 22px 26px 32px 18px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+    .why-card h3 { margin: 0 0 60px; color: #ffffff !important; font-size: 25px; font-weight: 600; line-height: 1.35; text-align: left; font-family: 'Outfit', sans-serif; white-space: nowrap; }
+    .button-light { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: auto; min-height: 41px; background-color: #ffffff; color: #282828; padding: 12px 20px; font-size: 20px; font-weight: 500; font-family: 'Outfit', sans-serif; border-radius: 10px; text-decoration: none; text-align: center; white-space: nowrap; }
+    .why-card .button-light { font-size: 20px; padding: 12px 22px; min-height: auto; }
+    .case-section { padding-top: 60px; padding-bottom: 50px; }
+    .case-section .section-title { max-width: 800px; margin-bottom: 14px; font-size: 50px; }
+    .case-intro { max-width: 660px; margin: 0 0 36px; color: #000; font-size: 16px; line-height: 1.55; }
+    .case-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .case-card { position: relative; min-height: 148px; padding: 32px 22px 18px; border-radius: 16px; background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,0.14); overflow: hidden; display: flex; flex-direction: column; justify-content: center; transition: box-shadow 0.25s ease; }
+    .case-card:hover { box-shadow: 0 9px 44px rgba(0,0,0,0.24); }
+    .case-card.featured { grid-column: span 2; grid-row: span 2; min-height: 310px; background: #282828; color: #fff; justify-content: flex-start; }
+    .case-tag { position: absolute; top: 0; left: 0; width: auto; min-width: 136px; padding: 5px 14px; border-radius: 0 0 6px 0; background: #8ce9ac; color: #000; font-size: 16px; font-weight: 700; text-align: center; white-space: nowrap; }
+    .case-card.featured .case-tag { width: auto; min-width: 200px; background: #001a34; color: #fff; }
+    .case-card.purple .case-tag { background: #686de4; color: #fff; }
+    .case-card.rose .case-tag { background: #f2969d; }
+    .case-card.pink .case-tag { background: #e585d9; }
+    .case-card.sky .case-tag { background: #91c8f3; }
+    .case-card.yellow .case-tag { background: #f0e58c; }
+    .case-card.violet .case-tag { background: #c47aeb; }
+    .case-card.sand .case-tag { background: #f1c88b; }
+    .case-card img { align-self: center; max-width: 75%; max-height: 92px; object-fit: contain; margin-top: 29px; }
+    .case-card.featured img { align-self: flex-start; max-width: 410px; max-height: 135px; margin: 44px 0 16px; }
+    .case-card p { margin: 0 0 8px; color: #fff; font-size: 18px; line-height: 1.5; }
+    .case-card .case-link { align-self: flex-end; margin-top: auto; color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; font-size: 16px; display: inline-flex; align-items: center; gap: 4px; }
+    .case-card:not(.featured) .case-link { color: #005cb9; }
+    .contact-section { background-color: #001629; margin-top: 50px; }
+    .contact-inner { display: grid; grid-template-columns: 62% 38%; max-width: var(--max); margin: 0 auto; min-height: 600px; align-items: stretch; }
+    .contact-form-col { padding: 72px 140px; }
+    .contact-form-col .section-title { color: #fff; font-size: clamp(28px, 3.2vw, 46px); margin-bottom: 44px; line-height: 1.2; font-weight: 600;
+  white-space: nowrap; white-space: nowrap; }
+    .contact-form { display: flex; flex-direction: column; gap: 30px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 12px 0; border: none; border-bottom: 1.5px solid rgba(255,255,255,0.9); border-radius: 0; font-size: 15px; font-family: inherit; outline: none; background: transparent; color: #ffffff; transition: border-bottom-color 0.2s; }
+    .contact-form input:focus, .contact-form textarea:focus { border-bottom-color: rgba(255,255,255,0.9); }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.65); }
+    .contact-form textarea { resize: none; min-height: 40px; }
+    .form-submit { align-self: flex-start; padding: 15px 44px; background: #ffffff; color: #001629; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; margin-top: 12px; transition: background 0.2s; }
+    .form-submit:hover { background: #f0f0f0; }
+    .contact-right-col { background-color: #f0f0f0; border-radius: 25px; margin: 28px 28px 28px 0; padding: 40px 40px 0; display: flex; flex-direction: column; box-shadow: 0 4px 32px rgba(0,0,0,0.14); }
+    .contact-right-label { font-size: 16px; font-weight: 600; color: #1a1a1a; margin: 0 0 22px; }
+    .tc-carousel { position: relative; flex: 1; }
+    .tc-slide { display: none; flex-direction: column; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+    .tc-slide.active { display: flex; }
+    .tc-quote-icon { color: #005cb9; font-size: 26px; margin-bottom: 18px; line-height: 1; }
+    .tc-text { color: #333; font-size: 16px; line-height: 1.72; margin: 0 0 20px; flex: 1; }
+    .tc-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 14px; border-top: 1px solid #e8e8e8; }
+    .tc-author { font-size: 14px; font-weight: 700; color: #1a1a1a; line-height: 1.4; }
+    .tc-author span { display: block; font-weight: 400; font-size: 13px; color: #888; }
+    .tc-link { color: #1a1a1a; text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+    .tc-fraction-bar { text-align: center; font-size: 20px; color: #000; padding: 14px 0 8px; position: relative; z-index: 2; transform: translateY(-100px); }
+    .contact-right-img { width: 100%; height: 220px; object-fit: cover; object-position: center top; display: block; margin-top: 0; margin-bottom: 26px; border-radius: 16px 16px 22px 22px; transform: translateY(-50px); }
+    .ai-software-page footer { margin-top: 0; position: relative; z-index: 1; }
+    /* Layout tuned to the WordPress AI Software Development page (boxed ~1105px content). */
+    .aisd-section:not(.hero) { max-width: 1105px; }
+    .intro-grid { grid-template-columns: 1fr 46%; gap: 60px; align-items: start; }
+    .intro-grid .section-title { max-width: 339px; margin-left: 10px; }
+    .intro-grid .copy, .intro-grid .copy li { line-height: 1.5; }
+    .accordion-copy .section-title { max-width: 663px; }
+    .services-grid-section { grid-template-columns: 469px 1fr; align-items: start; }
+    .services-grid-section .section-title { max-width: 319px; }
+    .service-grid { grid-template-columns: repeat(2, 250px); gap: 60px 21px; padding-left: 0; }
+    .service-grid .service-card:nth-child(odd) { padding-left: 0; }
+    .service-card i { font-size: 50px; margin-bottom: 10px; }
+    .service-card h3 { font-weight: 400; line-height: 1.2; }
+    .why-section-wrap { margin: 50px; }
+    .why-copy { padding-left: 110px; }
+    .why-copy .section-title { font-size: clamp(33px, 3.5vw, 50px); }
+    .why-card { right: 100px; width: 320px; }
+    .why-card-img-frame img { height: 500px; }
+    .why-card-body { align-items: center; justify-content: center; padding: 22px 26px 32px; }
+    .case-section .section-title { max-width: 545px; line-height: 1.04; }
+    .case-intro { max-width: 470px; }
+    @media (max-width: 1200px) {
+      .ai-software-page header { padding: 14px 28px; }
+      .intro-grid, .services-grid-section, .contact-inner { grid-template-columns: 1fr; }
+      .media-accordion { grid-template-columns: 1fr; }
+      .media-accordion .feature-image { display: none; }
+      .service-grid { padding-left: 0; gap: 32px 40px; }
+      .case-grid { grid-template-columns: 1fr 1fr; }
+      .contact-form-col { padding: 44px 36px; }
+      .contact-right-col { margin: 22px 22px 0 0; padding: 32px 32px 0; border-radius: 22px; }
+      .why-section-wrap { padding: 0 20px; }
+      .why-copy { padding: 42px 36px 38px; }
+    }
+    @media (max-width: 1100px) {
+      .hero { flex-direction: column; align-items: flex-start; gap: 28px; }
+      .hero-content { flex: none; max-width: 640px; }
+      .hero p { margin-left: 0; }
+      .hero-btn { margin-left: 0; }
+      .hero-badges { position: static; flex-direction: row; align-items: center; gap: 12px; margin-top: 28px; }
+      .hero-badges img { width: 90px; }
+    }
+    @media (max-width: 768px) {
+      .aisd-section { padding: 40px 20px; }
+      .hero { min-height: auto; margin-left: 16px; margin-right: 16px; padding: 44px 32px; gap: 20px; border-radius: 16px; }
+      .hero h1 { font-size: clamp(30px, 8vw, 38px); max-width: 100%; }
+      .hero p { font-size: 16px; max-width: 100%; margin-left: 0; }
+      .hero-btn { margin-left: 0; font-size: 16px; }
+      .hero-badges { position: static; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      .hero-badges img { width: 110px; }
+      .service-grid, .case-grid { grid-template-columns: 1fr; }
+      .case-card.featured { grid-column: span 1; }
+      .why-copy { padding: 28px 20px; }
+      .why-section-wrap { padding: 0 12px; margin: 30px 0; }
+      .why-card-img-frame img { height: 280px; }
+      .testimonial blockquote { font-size: 15px; }
+      .contact-form-col { padding: 36px 22px; }
+      .contact-right-col { margin: 20px 0 0 0; padding: 28px 22px 0; border-radius: 22px; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-right-img { height: 180px; }
+    }
+    @media (max-width: 600px) {
+      .aisd-section { padding: 32px 16px; }
+      .hero { margin-left: 12px; margin-right: 12px; padding: 36px 20px; border-radius: 14px; }
+      .hero h1 { font-size: clamp(28px, 7.5vw, 36px); }
+      .hero p { font-size: 15px; margin-left: 0; }
+      .hero-btn { margin-left: 0; font-size: 15px; }
+      .hero-badges {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 14px;
+        row-gap: 18px;
+        justify-items: center;
+        align-items: center;
+        margin-top: 28px;
+        width: 100%;
+        flex-wrap: initial;
+      }
+      .hero-badges img { width: 100%; max-width: 140px; height: auto; }
+      .hero-badges img:nth-child(1) { grid-column: 1; grid-row: 1; }
+      .hero-badges img:nth-child(2) { grid-column: 2; grid-row: 1; }
+      .hero-badges img:nth-child(3) { grid-column: 1 / 3; grid-row: 2; justify-self: center; max-width: 140px; }
+      .intro-grid .section-title { font-size: clamp(24px, 7vw, 32px); margin-left: 0; }
+      .accordion-copy .section-title { font-size: clamp(20px, 6vw, 28px); }
+      .services-grid-section .section-title { font-size: 28px; }
+      .service-grid { grid-template-columns: 1fr; padding-left: 0; }
+      .why-card { position: relative !important; top: auto !important; right: auto !important; bottom: auto !important; width: 100% !important; margin: 0 !important; border-radius: 0 0 14px 14px !important; }
+      .why-copy { padding: 28px 18px 24px !important; }
+      .why-copy .section-title { font-size: clamp(22px, 6vw, 30px); }
+      .case-grid { grid-template-columns: 1fr; }
+      .case-card.featured { grid-column: span 1; grid-row: span 1; }
+      .contact-inner { grid-template-columns: 1fr; min-height: auto; }
+      .contact-form-col { padding: 32px 18px; }
+      .contact-right-col { margin: 0; padding: 24px 18px 0; border-radius: 0; }
+      .testimonial blockquote { font-size: 14px; }
+      .form-submit { width: 100%; text-align: center; }
+    }
+    @media (max-width: 767px) {
+      .hero h1, .intro-grid .section-title, .accordion-copy .section-title, .services-grid-section .section-title, .why-copy .section-title { font-size: 32px; line-height: 1.26; }
+      .case-section .section-title { font-size: 40px; line-height: 1.04; }
+      .hero p { font-size: 16px; line-height: 1.5; }
+      .why-card-img-frame img { height: 195px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-btn, .button-light { transition: none; }
+      .acc-panel { transition: none !important; }
+    }
+  </style>
+
+  <main class="aisd-page">
+
+    <!-- HERO -->
+    <section class="aisd-section hero">
+      <div class="hero-content">
+        <div class="eyebrow">Solutions</div>
+        <h1>Custom AI Software Development Built for How Your Business Works</h1>
+        <p>Go beyond AI experiments. We design, build, and integrate machine learning, language models, and intelligent automation into production software your team can rely on every day.</p>
+        <a class="hero-btn" href="/contact-us/">
+          Schedule a Consultation <span class="btn-icon-box"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+        </a>
+      </div>
+      <div class="hero-badges" aria-label="Review badges">
+        <img src="/wp-content/uploads/2025/06/Clutch2024.png" alt="Clutch 2024 Top Software Developers badge" width="148" height="148" loading="eager" />
+        <img src="/wp-content/uploads/2025/06/Clutch2023.png" alt="Clutch 2023 Top Software Developers badge" width="148" height="148" loading="lazy" />
+        <img src="/wp-content/uploads/2025/06/Google.png" alt="5 star google review" width="148" height="148" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="aisd-section intro-grid">
+      <h2 class="section-title">Overview of AI Software Development</h2>
+      <div class="copy">
+        <p>AI software development is the work of designing, training, and embedding artificial intelligence into the applications and systems your business already runs on. Done well, it turns the data you collect every day into predictions, recommendations, and automated actions that help your team move faster and decide with more confidence.</p>
+        <p>We start with your goals, not the technology. Before writing any code, we look at the problem you need to solve, the data you have available, and where AI can create measurable value. Then we build solutions that fit your existing tools, people, and processes.</p>
+        <p>Our AI development services include:</p>
+        <ul>
+          <li>Custom machine learning models for forecasting and predictive analytics</li>
+          <li>Natural language processing, chatbots, and LLM-powered assistants</li>
+          <li>Computer vision for image and video analysis</li>
+          <li>Intelligent automation that connects AI to your daily workflows</li>
+        </ul>
+        <p>The result is practical AI that works inside your business, not a proof of concept that never leaves the lab.</p>
+      </div>
+    </section>
+
+    <!-- SERVICE BENEFITS ACCORDION -->
+    <section class="aisd-section media-accordion">
+      <div class="accordion-copy">
+        <div class="eyebrow acc-eyebrow">Service Benefits</div>
+        <h2 class="section-title">How You Can Benefit from Custom AI Software Development</h2>
+        <div class="acc-list" data-acc>
+          {benefits.map(([icon, title, text]) => (
+            <div class="acc-item">
+              <button class="acc-btn" type="button" aria-expanded="false">
+                <span class="acc-icon-box"><i class={`fa-solid ${icon}`} aria-hidden="true"></i></span>
+                <span class="acc-title">{title}</span>
+                <span class="acc-toggle" aria-hidden="true"></span>
+              </button>
+              <div class="acc-panel">
+                <div class="acc-body">{text}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <img class="feature-image" src="/wp-content/uploads/2025/07/a-woman-is-working-indoors-2025-08-10-21-42-07-utc-1024x683.jpg" alt="Woman presenting a software workflow diagram on a whiteboard" width="1024" height="683" loading="lazy" />
+    </section>
+
+    <!-- PROCESS -->
+    <section class="aisd-section services-grid-section">
+      <h2 class="section-title">How Our AI Software Development Process Works</h2>
+      <div class="service-grid">
+        {steps.map(([icon, title, text]) => (
+          <article class="service-card">
+            <i class={`fa-solid ${icon}`} aria-hidden="true"></i>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE -->
+    <div class="why-section-wrap">
+      <section class="why-section">
+        <div class="why-copy" style="padding-right: 440px;">
+          <div class="eyebrow acc-eyebrow">Client Success Stories</div>
+          <h2 class="section-title">Why Choose the Demski Group?</h2>
+          <p>Many AI vendors sell one-size-fits-all tools and leave you to make them work. We build AI that fits your operations, combining custom software engineering, modern AI models, and a practical focus on business results, then support it long after launch.</p>
+          <div class="testimonial">
+            <div class="quote-mark"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+            <blockquote>The Demski Group is great to work with! They inherited a mess with our platform and have been able to fix the bugs and make the platform more user friendly. They are also very professional and timely as well as a pleasure to work with! We have worked with Andrew Demski for all of our IT needs.</blockquote>
+            <div class="testimonial-footer">
+              <p>Delaine Mast<br />CEO</p>
+              <a class="text-link" href="/our-clients/impact-team-tennis/">Learn more &rarr;</a>
+            </div>
+            <div class="testi-fraction">1 / 1</div>
+          </div>
+        </div>
+      </section>
+      <aside class="why-card">
+        <div class="why-card-img-frame">
+          <img src="/wp-content/uploads/2025/05/colleagues-in-office-using-computer-2024-10-18-17-41-53-utc-1024x683.jpg" alt="software development team" width="1024" height="683" loading="lazy" />
+        </div>
+        <div class="why-card-body">
+          <a class="button-light" href="/contact-us/">
+            Contact Us <span class="btn-icon-box"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- CASE STUDIES -->
+    <section class="aisd-section case-section">
+      <div class="eyebrow acc-eyebrow">Case Studies</div>
+      <h2 class="section-title">Over 600 Projects Delivered Successfully</h2>
+      <p class="case-intro">With over 12 years of software development experience in many industries, we have a lot to talk about. Here are just a few of our success stories.</p>
+      <div class="case-grid">
+        {cases.map(({ tag, name, description, image, tone, link }) => (
+          <article class={`case-card ${tone === 'dark' ? 'featured' : tone}`}>
+            <span class="case-tag">{tag}</span>
+            <img src={`${assetBase}/${image}`} alt={`${name} logo`} width="300" height="92" loading="lazy" />
+            {description && <p>{description}</p>}
+            {link && <a class="case-link" href={link}>Read full case study &rarr;</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <ContactSection />
+
+  </main>
+
+  <script is:inline>
+    (function () {
+      var page = document.querySelector('.aisd-page');
+      if (!page) return;
+      page.querySelectorAll('[data-acc]').forEach(function (list) {
+        var items = Array.from(list.querySelectorAll('.acc-item'));
+        items.forEach(function (item) {
+          var btn = item.querySelector('.acc-btn');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            var wasActive = item.classList.contains('active');
+            items.forEach(function (i) {
+              i.classList.remove('active');
+              var b = i.querySelector('.acc-btn');
+              if (b) b.setAttribute('aria-expanded', 'false');
+              var p = i.querySelector('.acc-panel');
+              if (p) p.style.maxHeight = '';
+            });
+            if (!wasActive) {
+              item.classList.add('active');
+              btn.setAttribute('aria-expanded', 'true');
+              var panel = item.querySelector('.acc-panel');
+              if (panel) panel.style.maxHeight = '500px';
+            }
+          });
+        });
+      });
+      var slides = Array.from(document.querySelectorAll('[data-tc-slide]'));
+      var fracEl = document.getElementById('tcFraction');
+      if (!slides.length) return;
+      var cur = 0;
+      var carousel = document.getElementById('tcCarousel');
+      function showSlide(n) {
+        slides[cur].classList.remove('active');
+        cur = (n + slides.length) % slides.length;
+        slides[cur].classList.add('active');
+        if (fracEl) fracEl.textContent = (cur + 1) + ' / ' + slides.length;
+      }
+      var timer = setInterval(function () { showSlide(cur + 1); }, 8000);
+      if (carousel) {
+        carousel.addEventListener('mouseenter', function () { clearInterval(timer); });
+        carousel.addEventListener('mouseleave', function () { timer = setInterval(function () { showSlide(cur + 1); }, 8000); });
+      }
+    })();
+  </script>
+</Layout>
