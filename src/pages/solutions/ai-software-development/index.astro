@@ -446,6 +446,13 @@ export const prerender = true;
       .ai-software-page.ai-software-page.ai-software-page .nav-caret { font-size: 0; display: inline-block; vertical-align: top; line-height: 17px; }
       .ai-software-page.ai-software-page.ai-software-page .nav-caret::before { content: "\f107"; font-family: 'Font Awesome 6 Free'; font-weight: 900; display: inline-block; vertical-align: top; font-size: 15px; line-height: 17px; margin-left: 0; }
       .ai-software-page.ai-software-page.ai-software-page header nav .btn-cta { margin: 0 0 0 116px; padding: 15px 16.5px !important; font-size: 16px !important; line-height: 18px; font-weight: 600 !important; border-radius: 10px; }
+      /* Scrolled header (Layout's #scrollStickyBar, inline styles): dev keeps the same logo and button, drops the nav, and the white row is 75px tall. */
+      .ai-software-page #scrollStickyBar > div:first-child { padding: 6px 10px !important; font-size: 20px !important; line-height: 27px; }
+      .ai-software-page #scrollStickyBar > div:first-child, .ai-software-page #scrollStickyBar > div:first-child a { font-family: 'Outfit', sans-serif !important; font-weight: 600 !important; }
+      .ai-software-page #scrollStickyBar > div:last-child { box-sizing: border-box; height: 75px; padding: 0 117px 0 80px !important; align-items: flex-start !important; box-shadow: none !important; }
+      .ai-software-page #scrollStickyBar > div:last-child > a:first-child { margin-top: 10px; line-height: 0; }
+      .ai-software-page #scrollStickyBar > div:last-child img { height: 50px !important; width: auto !important; display: block; }
+      .ai-software-page #scrollStickyBar .scroll-cta-btn { box-sizing: border-box; margin-top: 13px; padding: 15px 16.5px !important; border: 0 !important; border-radius: 10px !important; font-size: 16px !important; line-height: 18px; font-weight: 600 !important; }
     }
     @media (min-width: 1201px) {
       /* Contact section: this page only, box values measured from the WordPress page. */
