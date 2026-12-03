@@ -230,21 +230,17 @@ export const prerender = true;
     .case-card:not(.featured) .case-link { color: #282828; }
     .case-card.featured { background: #282828 url('/solutions/ai-software-development/0121-scaled-e1746198606628.jpg') 50% 0 / auto no-repeat; }
     .case-card.featured .case-tag { background: #021428; }
-    .case-card.featured .case-link { color: #fff; padding-bottom: 4px; border-bottom: 2px solid #fff; }
+    .case-card .case-link { gap: 25px; padding: 5px 10px; line-height: 16px; }
+    .case-card .case-link svg { flex: none; }
+    .case-card.featured .case-link { color: #fff; border-bottom: 2px solid #fff; }
+    .case-card.featured p { margin-bottom: 16px; }
     .case-card.featured img { width: 410px; max-width: 100%; height: auto; max-height: none; margin: 30px 0 16px; }
-    /* Body text font. The WordPress page only manages to load Outfit at 600, so all lighter
-       text there renders in the browser's sans-serif (Helvetica). Headings and bold links stay Outfit. */
-    .aisd-page .eyebrow, .aisd-page .hero p, .aisd-page .hero-btn, .aisd-page .button-light,
-    .aisd-page .copy, .aisd-page .copy p, .aisd-page .copy li,
-    .aisd-page .acc-title, .aisd-page .acc-body,
-    .aisd-page .service-card h3, .aisd-page .service-card p,
-    .aisd-page .why-copy > p, .aisd-page .testimonial blockquote, .aisd-page .testimonial-footer p, .aisd-page .testi-fraction,
-    .aisd-page .case-intro, .aisd-page .case-card p,
-    .ai-software-page .shared-contact input, .ai-software-page .shared-contact textarea, .ai-software-page .scf-submit,
-    .ai-software-page .scr-label, .ai-software-page .scr-text, .ai-software-page .scr-author span, .ai-software-page .scr-fraction-text {
-      font-family: Helvetica, Arial, sans-serif;
+    /* Fonts. The WordPress page only declares one Outfit face (weight 600), so every piece of
+       text there, whatever weight it asks for, renders with that face. Reproduce that here. */
+    .aisd-page, .aisd-page *:not(i):not(svg):not(path) {
+      font-family: 'Outfit', sans-serif !important;
+      font-weight: 600 !important;
     }
-    .aisd-page .hero-btn, .aisd-page .button-light { font-weight: 400; }
     @media (min-width: 1201px) {
       /* Fixed 160px / 175px viewport insets; columns scale with the viewport like the Elementor layout. */
       .aisd-section:not(.hero) { max-width: none; padding-left: 160px; padding-right: 175px; }
@@ -279,8 +275,15 @@ export const prerender = true;
       .testimonial { margin-top: 37px; }
       .aisd-section.case-section { padding-top: 90px; padding-bottom: 75px; }
       .case-section .section-title { margin-bottom: 20px; }
-      .case-intro { margin-bottom: 67px; }
+      .case-intro { margin-bottom: 60px; font-size: 18px; line-height: 1.5; }
       .case-grid { gap: 20px; }
+      /* Case cards: box values measured from the WordPress page. */
+      .case-card { box-sizing: border-box; min-height: 196px; padding: 48px 5px 5px; justify-content: flex-start; }
+      .case-card img { margin: 0 0 21px; max-height: 96px; }
+      .case-card .case-link { margin-top: auto; }
+      .case-card.featured { padding: 48px 0 40px 10px; }
+      .case-card.featured img { height: 135px; margin: 0 0 20px; object-fit: contain; object-position: left center; }
+      .case-card.featured p { margin: 0 0 16px; }
     }
     @media (max-width: 1200px) {
       .why-card { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: 16px 0 0; padding-bottom: 24px; }
@@ -366,10 +369,50 @@ export const prerender = true;
       .case-section .section-title { font-size: 40px; line-height: 1.04; }
       .hero p { font-size: 16px; line-height: 1.5; }
       .why-card-img-frame img { height: 195px; }
+      /* Side padding and intro size measured from the WordPress page at 375px. */
+      .aisd-section:not(.hero) { padding-left: 20px; padding-right: 20px; }
+      .aisd-section.intro-grid { padding-left: 30px; padding-right: 20px; }
+      .hero { padding-left: 28px; padding-right: 28px; }
+      .case-intro { font-size: 18px; line-height: 1.5; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-btn, .button-light { transition: none; }
       .acc-panel { transition: none !important; }
+    }
+  </style>
+  <style is:global>
+    /* Shared ContactSection, this page only (the scoped styles above can't reach the component). */
+    .ai-software-page .shared-contact, .ai-software-page .shared-contact *:not(i):not(svg):not(path) {
+      font-family: 'Outfit', sans-serif !important;
+      font-weight: 600 !important;
+    }
+    @media (min-width: 1201px) {
+      /* Contact section: this page only, box values measured from the WordPress page. */
+      .ai-software-page .shared-contact { background-color: #021428; }
+      .ai-software-page .shared-contact-inner { grid-template-columns: 1fr calc(34.95vw - 121px); max-width: none; min-height: 0; padding: 35px 175px 35px 185px; box-sizing: border-box; }
+      .ai-software-page .shared-contact-left { padding: 99px 25px 0 0; }
+      .ai-software-page .shared-contact-left h2 { font-size: 46px; line-height: 1.26; margin: 0 0 -1px; white-space: normal; }
+      .ai-software-page .shared-contact-form { gap: 45px; max-width: 535px; }
+      .ai-software-page .scf-row { gap: 13px; }
+      .ai-software-page .shared-contact-form input, .ai-software-page .shared-contact-form textarea { height: 55px; min-height: 55px; padding: 3px; box-sizing: border-box; border-bottom: 1px solid #fff; font-size: 15px; line-height: 21px; }
+      .ai-software-page .shared-contact-form input::placeholder, .ai-software-page .shared-contact-form textarea::placeholder { color: rgba(255,255,255,0.6); }
+      .ai-software-page .shared-contact-form textarea { padding-top: 17px; }
+      .ai-software-page .scf-submit { height: 55px; padding: 0 26px; margin-top: 0; border-radius: 7px; color: #282828; font-size: 20px; line-height: 20px; }
+      .ai-software-page .shared-contact-right { margin: 0; padding: 50px; border-radius: 25px; box-shadow: none; box-sizing: border-box; }
+      .ai-software-page .scr-label { margin: 0 0 10px; font-size: 22px; line-height: 33px; color: #000; }
+      /* min-height: the WordPress slider's tallest testimonial is longer than ours; keep the image where it sits there. */
+      .ai-software-page .scr-carousel { flex: none; display: grid; min-height: max(330px, calc(1169px - 49vw)); }
+      /* Stack the slides so the carousel keeps the tallest one's height, like the WordPress slider. */
+      .ai-software-page .scr-slide { display: flex; grid-area: 1 / 1; visibility: hidden; }
+      .ai-software-page .scr-slide.active { visibility: visible; }
+      .ai-software-page .scr-slide { padding: 0 10px; }
+      .ai-software-page .scr-quote { margin-bottom: 7px; font-size: 35px; line-height: 35px; color: #021428; }
+      .ai-software-page .scr-text { margin: 0; font-size: 16px; line-height: 24px; color: #282828; }
+      .ai-software-page .scr-footer { padding-top: 0; border-top: none; align-items: flex-end; }
+      .ai-software-page .scr-author, .ai-software-page .scr-author span { font-size: 16px; line-height: 24px; color: rgba(40,40,40,0.56); }
+      .ai-software-page .scr-link { font-size: 16px; line-height: 16px; color: #282828; padding-bottom: 5px; }
+      .ai-software-page .scr-fraction { transform: none; padding: 0; font-size: 18px; line-height: 27px; color: #000; }
+      .ai-software-page .scr-img { width: 100%; height: 200px; margin-top: 60px; transform: none; border-radius: 25px; }
     }
   </style>
 
@@ -487,7 +530,7 @@ export const prerender = true;
             <span class="case-tag">{tag}</span>
             <img src={`${assetBase}/${image}`} alt={`${name} logo`} width="300" height="92" loading="lazy" />
             {description && <p>{description}</p>}
-            {link && <a class="case-link" href={link}>Read full case study &rarr;</a>}
+            {link && <a class="case-link" href={link}>Read full case study <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M15 6l6 6-6 6"/></svg></a>}
           </article>
         ))}
       </div>
