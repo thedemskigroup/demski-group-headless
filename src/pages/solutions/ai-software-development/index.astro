@@ -305,7 +305,12 @@ export const prerender = true;
       .accordion-copy .section-title { max-width: calc(100% - 50px); }
       .service-grid { grid-template-rows: 1fr 1fr auto; }
       /* Heading sizes stay fixed on the WordPress page across desktop widths. */
-      .hero h1 { font-size: 60px; }
+      .hero h1 { font-size: 60px; letter-spacing: 0.6px; }
+      .hero p { max-width: calc(37.5vw - 143px); }
+      .hero-btn { color: #021428; background: #f0f0f0; }
+      /* Eyebrow icon: a 16px outline circle 10px before the text, as on the WordPress page. */
+      .eyebrow { gap: 10px; }
+      .eyebrow::before, .hero .eyebrow::before { width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 50%; transform: none; }
       /* Badges sit at the bottom of the hero's 100px padding box, like the WordPress hero. */
       .hero-badges { top: auto; bottom: 100px; transform: none; }
       .intro-grid .section-title, .why-copy .section-title { font-size: 50px; }
@@ -348,7 +353,7 @@ export const prerender = true;
       .hero-content { flex: none; max-width: 640px; }
       .hero p { margin-left: 0; }
       .hero-btn { margin-left: 0; }
-      .hero-badges { position: static; flex-direction: row; align-items: center; gap: 12px; margin-top: 28px; }
+      .hero-badges { position: static; flex-direction: row; align-items: center; gap: 12px; margin-top: 28px; transform: none; }
       .hero-badges img { width: 90px; }
     }
     @media (max-width: 768px) {
@@ -429,6 +434,19 @@ export const prerender = true;
       font-family: 'Outfit', sans-serif !important;
       font-weight: 600 !important;
     }
+    /* Site header, this page only (classes repeated to beat Layout's scoped selectors): sizes and positions measured from the WordPress dev page. */
+    @media (min-width: 1201px) {
+      .ai-software-page.ai-software-page.ai-software-page .top-bar { padding: 6px 10px; font-size: 20px; line-height: 27px; }
+      .ai-software-page.ai-software-page.ai-software-page .top-bar, .ai-software-page.ai-software-page.ai-software-page .top-bar a { font-family: 'Outfit', sans-serif; font-weight: 600; }
+      .ai-software-page.ai-software-page.ai-software-page header { box-sizing: border-box; height: 100px; padding: 0 117px 0 80px; align-items: flex-start; box-shadow: none; }
+      .ai-software-page.ai-software-page.ai-software-page .logo { margin-top: 10px; }
+      .ai-software-page.ai-software-page.ai-software-page .logo img { height: 50px; width: auto; display: block; }
+      .ai-software-page.ai-software-page.ai-software-page header nav { align-self: stretch; align-items: flex-start; justify-content: flex-end; gap: 0; padding: 22px 0 0; }
+      .ai-software-page.ai-software-page.ai-software-page header nav > a:not(.btn-cta), .ai-software-page.ai-software-page.ai-software-page .nav-trigger { margin-top: 3px; padding: 15px; font-size: 17px; line-height: 17px; font-weight: 600; color: #282828; }
+      .ai-software-page.ai-software-page.ai-software-page .nav-caret { font-size: 0; display: inline-block; vertical-align: top; line-height: 17px; }
+      .ai-software-page.ai-software-page.ai-software-page .nav-caret::before { content: "\f107"; font-family: 'Font Awesome 6 Free'; font-weight: 900; display: inline-block; vertical-align: top; font-size: 15px; line-height: 17px; margin-left: 0; }
+      .ai-software-page.ai-software-page.ai-software-page header nav .btn-cta { margin: 0 0 0 116px; padding: 15px 16.5px !important; font-size: 16px !important; line-height: 18px; font-weight: 600 !important; border-radius: 10px; }
+    }
     @media (min-width: 1201px) {
       /* Contact section: this page only, box values measured from the WordPress page. */
       .ai-software-page .shared-contact { background-color: #021428; }
@@ -468,7 +486,7 @@ export const prerender = true;
         <h1>Custom AI Software Development Built for How Your Business Works</h1>
         <p>Go beyond AI experiments. We design, build, and integrate machine learning, language models, and intelligent automation into production software your team can rely on every day.</p>
         <a class="hero-btn" href="/contact-us/">
-          Schedule a Consultation <span class="btn-icon-box"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          Schedule a Consultation <span class="btn-icon-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M9 15l6-6M10 9h5v5"/></svg></span>
         </a>
       </div>
       <div class="hero-badges" aria-label="Review badges">
@@ -556,7 +574,7 @@ export const prerender = true;
         </div>
         <div class="why-card-body">
           <a class="button-light" href="/contact-us/">
-            Contact Us <span class="btn-icon-box"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            Contact Us <span class="btn-icon-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M9 15l6-6M10 9h5v5"/></svg></span>
           </a>
         </div>
       </aside>
