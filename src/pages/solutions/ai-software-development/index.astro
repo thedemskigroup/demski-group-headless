@@ -7,24 +7,38 @@ const assetBase = '/solutions/sales-lead-tracking-tools';
 const pageAssets = '/solutions/ai-software-development';
 const heroImage = `${pageAssets}/business-team-hand-project-manager-working-and-upd-2024-12-19-15-46-33-utc-scaled.jpg`;
 
+// Thin outline icons (24x24, 1.5px stroke) standing in for the Hugeicons font used on the WordPress page.
+const icons: Record<string, string> = {
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  check: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+  layers: '<path d="M12 2.5 21 7.5 12 12.5 3 7.5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',
+  devices: '<rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M1 18h12"/><rect x="16.5" y="8" width="5.5" height="12" rx="1.5"/><path d="M19 17.5h.5"/>',
+  strategy: '<circle cx="5" cy="5" r="2.5"/><path d="M4 21c0-8 5.5-12.5 14-12.5"/><path d="m15 5.5 3 3-3 3"/><path d="m15 16 5 5m0-5-5 5"/>',
+  developer: '<path d="M6.5 21v-3.2A8 8 0 1 1 19 12.5l1.5 3.5H18.5v2.5a2 2 0 0 1-2 2H15"/><path d="m10 8.5-2 2 2 2m4-4 2 2-2 2"/>',
+  trending: '<path d="m2.5 17.5 6-6 4 4 9-9"/><path d="M15.5 6.5h6v6"/>',
+  curve: '<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M5 17C5 10.5 10.5 5 17 5"/>',
+  gauge: '<path d="M3.3 18.5a10 10 0 1 1 17.4 0"/><path d="m12 14 4.5-4.5"/><circle cx="12" cy="14" r="1.5"/>',
+  quote: '<path d="M2.5 12.5v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1h-6c0-4.5 2-7.5 6.5-9"/><path d="M14 12.5v7a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1h-6c0-4.5 2-7.5 6.5-9"/>',
+};
+
 const benefits = [
-  ['fa-table-cells-large', 'Built Around Your Data and Workflows', 'Off-the-shelf AI tools are designed for a generic company. Custom AI is trained on your data and shaped around your processes, so it delivers answers and automations that actually fit how your team works.'],
-  ['fa-square-check', 'Seamless Integration With Your Systems', 'We connect AI directly to the CRMs, ERPs, databases, and line-of-business applications you already use, so insights show up where your team works instead of in yet another dashboard.'],
-  ['fa-layer-group', 'Security and Compliance From Day One', 'Sensitive data stays protected. We build in access controls, audit trails, and privacy safeguards that support regulations like HIPAA and GDPR, which makes custom AI a fit for healthcare, finance, and other regulated industries.'],
-  ['fa-laptop-code', 'Scalable as Your Business Grows', 'Our solutions are architected to handle more users, more data, and new use cases over time, so your AI investment keeps paying off as your business evolves.'],
-  ['fa-square-check', 'Full Ownership, No Vendor Lock-In', 'You own the code, the models, and the data pipelines we build. No per-seat AI licensing surprises and no waiting on someone else’s product roadmap.']
+  ['grid', 'Built Around Your Data and Workflows', 'Off-the-shelf AI tools are designed for a generic company. Custom AI is trained on your data and shaped around your processes, so it delivers answers and automations that actually fit how your team works.'],
+  ['check', 'Seamless Integration With Your Systems', 'We connect AI directly to the CRMs, ERPs, databases, and line-of-business applications you already use, so insights show up where your team works instead of in yet another dashboard.'],
+  ['layers', 'Security and Compliance From Day One', 'Sensitive data stays protected. We build in access controls, audit trails, and privacy safeguards that support regulations like HIPAA and GDPR, which makes custom AI a fit for healthcare, finance, and other regulated industries.'],
+  ['devices', 'Scalable as Your Business Grows', 'Our solutions are architected to handle more users, more data, and new use cases over time, so your AI investment keeps paying off as your business evolves.'],
+  ['check', 'Full Ownership, No Vendor Lock-In', 'You own the code, the models, and the data pipelines we build. No per-seat AI licensing surprises and no waiting on someone else’s product roadmap.']
 ];
 
 const steps = [
-  ['fa-chess-knight', 'Step 1: Discovery & Use-Case Definition', 'We work with your team to pinpoint the business problem, define what success looks like, and identify where AI can deliver the biggest return.'],
-  ['fa-laptop-code', 'Step 2: Data Assessment & Architecture', 'We evaluate the quality and availability of your data, then design the pipelines, storage, and system architecture your AI solution needs to perform reliably.'],
-  ['fa-comments', 'Step 3: Model Development & Prototyping', 'We train, test, and refine models, whether that is machine learning, natural language processing, or computer vision, and share working prototypes early so you can give feedback before full build-out.'],
-  ['fa-bezier-curve', 'Step 4: Integration & Deployment', 'We embed the AI into your applications and connect it to your existing systems, with security, access controls, and human review built in where it matters.'],
-  ['fa-gauge-high', 'Step 5: Monitoring & Continuous Improvement', 'After launch, we monitor accuracy and performance, retrain models as your data changes, and keep improving the system so it delivers more value over time.']
+  ['strategy', 'Step 1: Discovery & Use-Case Definition', 'We work with your team to pinpoint the business problem, define what success looks like, and identify where AI can deliver the biggest return.'],
+  ['developer', 'Step 2: Data Assessment & Architecture', 'We evaluate the quality and availability of your data, then design the pipelines, storage, and system architecture your AI solution needs to perform reliably.'],
+  ['trending', 'Step 3: Model Development & Prototyping', 'We train, test, and refine models, whether that is machine learning, natural language processing, or computer vision, and share working prototypes early so you can give feedback before full build-out.'],
+  ['curve', 'Step 4: Integration & Deployment', 'We embed the AI into your applications and connect it to your existing systems, with security, access controls, and human review built in where it matters.'],
+  ['gauge', 'Step 5: Monitoring & Continuous Improvement', 'After launch, we monitor accuracy and performance, retrain models as your data changes, and keep improving the system so it delivers more value over time.']
 ];
 
 const cases = [
-  { tag: 'Biotechnology', name: 'BIOPAC Systems, Inc.', description: 'The Demski Group successfully delivered a scalable and efficient web application for Biopac, enabling users to perform and track scientific studies online.', image: 'Biopac-white.png', tone: 'dark', link: '/our-clients/biopac' },
+  { tag: 'Biotechnology', name: 'BIOPAC Systems, Inc.', description: 'The Demski Group successfully delivered a scalable and efficient web application for Biopac, enabling users to perform and track scientific studies online.', image: 'Biopac-white.png', tone: 'dark', link: '/our-clients/biopac/' },
   { tag: 'Sports', name: 'Impact Team Tennis', description: '', image: 'ImpactTennis-e1744403805766.png', tone: 'green', link: '/our-clients/impact-team-tennis/' },
   { tag: 'Health & Wellness', name: 'Prefusion Health', description: '', image: 'PrefusionHealth.png', tone: 'purple', link: '/our-clients/prefusion-health/' },
   { tag: 'Insurance', name: 'Adaptrack', description: '', image: 'ADAPTRACK.png', tone: 'rose', link: '' },
@@ -43,6 +57,7 @@ export const prerender = true;
   pageClass="ai-software-page"
 >
   <link rel="preload" href={heroImage} as="image" slot="head" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300&display=swap" slot="head" />
 
   <style slot="head">
     .ai-software-page {
@@ -179,26 +194,64 @@ export const prerender = true;
     .tc-fraction-bar { text-align: center; font-size: 20px; color: #000; padding: 14px 0 8px; position: relative; z-index: 2; transform: translateY(-100px); }
     .contact-right-img { width: 100%; height: 220px; object-fit: cover; object-position: center top; display: block; margin-top: 0; margin-bottom: 26px; border-radius: 16px 16px 22px 22px; transform: translateY(-50px); }
     .ai-software-page footer { margin-top: 0; position: relative; z-index: 1; }
-    /* Layout tuned to the WordPress AI Software Development page (boxed ~1105px content). */
-    .aisd-section:not(.hero) { max-width: 1105px; }
-    .intro-grid { grid-template-columns: 1fr 46%; gap: 60px; align-items: start; }
-    .intro-grid .section-title { max-width: 339px; margin-left: 10px; }
+    /* ── Matched to the WordPress AI Software Development page ── */
+    .hero { min-height: 498px; }
+    .hero-badges { top: 50%; transform: translateY(-50%); gap: 20px; }
+    .hero-badges img { width: min(198px, calc(12.9vw - 53px)); height: 150px; }
     .intro-grid .copy, .intro-grid .copy li { line-height: 1.5; }
-    .accordion-copy .section-title { max-width: 663px; }
-    .services-grid-section { grid-template-columns: 469px 1fr; align-items: start; }
-    .services-grid-section .section-title { max-width: 319px; }
-    .service-grid { grid-template-columns: repeat(2, 250px); gap: 60px 21px; padding-left: 0; }
-    .service-grid .service-card:nth-child(odd) { padding-left: 0; }
-    .service-card i { font-size: 50px; margin-bottom: 10px; }
+    .intro-grid .copy ul { margin: 0 0 18px; padding-left: 32px; }
+    .intro-grid .copy li { list-style: none; margin-bottom: 0; }
+    .acc-list { display: flex; flex-direction: column; gap: 6px; }
+    .acc-item { border-bottom: none; }
+    .acc-btn { grid-template-columns: 69px 1fr auto; gap: 0; min-height: 55px; padding: 0; background: linear-gradient(rgba(2,20,40,0.42), rgba(2,20,40,0.42)) 69px 100% / calc(100% - 69px) 1px no-repeat; }
+    .acc-icon-box { width: 69px !important; min-width: 69px !important; height: 54px !important; border-radius: 6px 6px 0 6px; background-color: #0154b1 !important; }
+    .acc-icon-box svg { width: 22px; height: 22px; color: #fff; }
+    .acc-title { padding-left: 27px; font-weight: 400; letter-spacing: 0.6px; color: #282828; }
+    .acc-toggle { width: auto; height: auto; border: none; border-radius: 0; padding-right: 18px; font-size: 20px; font-weight: 400; color: #282828; }
+    .acc-toggle.fa-square-plus::before, .acc-item.active .acc-toggle.fa-square-plus::before { content: "\f0fe"; }
+    .acc-item.active .acc-toggle { visibility: hidden; background: none; }
+    .acc-body { max-width: none; padding: 25px; font-size: 18px; line-height: 1.5; color: #000; }
+    .service-card .step-icon { display: block; width: 50px; height: 50px; margin-bottom: 10px; color: #0154b1; }
     .service-card h3 { font-weight: 400; line-height: 1.2; }
-    .why-section-wrap { margin: 50px; }
-    .why-copy { padding-left: 110px; }
+    .service-card p { line-height: 1.5; }
+    .why-copy > p { max-width: none; color: #282828; line-height: 1.5; }
     .why-copy .section-title { font-size: clamp(33px, 3.5vw, 50px); }
-    .why-card { right: 100px; width: 320px; }
+    .testimonial { padding-left: 20px; border-left: 1px solid #021428; }
+    .quote-mark svg { width: 34px; height: 34px; color: #0154b1; }
+    .testimonial blockquote { font-weight: 200; color: #282828; line-height: 1.5; }
     .why-card-img-frame img { height: 500px; }
-    .why-card-body { align-items: center; justify-content: center; padding: 22px 26px 32px; }
-    .case-section .section-title { max-width: 545px; line-height: 1.04; }
-    .case-intro { max-width: 470px; }
+    .why-card-body { align-items: center; justify-content: flex-start; padding: 24px 0 0; }
+    .case-card { border-radius: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.26); }
+    .case-card:not(.featured) .case-link { color: #282828; }
+    .case-card.featured { background: #282828 url('/solutions/ai-software-development/0121-scaled-e1746198606628.jpg') 50% 0 / auto no-repeat; }
+    .case-card.featured .case-tag { background: #021428; }
+    .case-card.featured .case-link { color: #fff; padding-bottom: 4px; border-bottom: 2px solid #fff; }
+    .case-card.featured img { width: 410px; max-width: 100%; height: auto; max-height: none; margin: 30px 0 16px; }
+    @media (min-width: 1201px) {
+      /* Fixed 160px / 175px viewport insets; columns scale with the viewport like the Elementor layout. */
+      .aisd-section:not(.hero) { max-width: none; padding-left: 160px; padding-right: 175px; }
+      .hero-content { flex: 0 1 max(760px, calc(62.7vw - 233px)); }
+      .hero h1 { max-width: max(760px, calc(62.7vw - 233px)); }
+      .hero p { max-width: calc(37.25vw - 134px); }
+      .intro-grid { max-width: 1615px; grid-template-columns: calc(34% + 207px) 1fr; gap: 0; align-items: start; }
+      .intro-grid .section-title { max-width: calc(92.6% - 202px); margin-left: 10px; }
+      .aisd-section.media-accordion { padding-left: 170px; grid-template-columns: 29% 1fr; gap: 60px; }
+      .aisd-section.services-grid-section { padding-right: 225px; grid-template-columns: calc(33.6% + 170px) 1fr; gap: 0; align-items: start; }
+      .services-grid-section .section-title { max-width: calc(100% - 200px); }
+      .service-grid { grid-template-columns: 1fr 1fr; gap: 20px; padding-left: 0; }
+      .service-grid .service-card { min-height: 250px; }
+      .service-grid .service-card:nth-child(odd) { padding-left: 0; }
+      .why-section-wrap { margin: 50px; }
+      .why-copy { padding-left: 110px; padding-right: calc(28.47vw + 91px); }
+      .why-copy .section-title { margin-bottom: 70px; }
+      .why-card { top: 0; bottom: 0; right: 100px; margin: 0; width: calc(28.47vw - 79px); padding: 25px 25px 100px; border-radius: 25px; box-sizing: border-box; }
+      .why-card-img-frame { padding: 0; }
+      .case-section .section-title, .case-intro { max-width: calc(49.9vw - 165px); }
+      .case-section .section-title { line-height: 1.04; }
+    }
+    @media (max-width: 1200px) {
+      .why-card { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: 16px 0 0; padding-bottom: 24px; }
+    }
     @media (max-width: 1200px) {
       .ai-software-page header { padding: 14px 28px; }
       .intro-grid, .services-grid-section, .contact-inner { grid-template-columns: 1fr; }
@@ -329,14 +382,14 @@ export const prerender = true;
         <div class="eyebrow acc-eyebrow">Service Benefits</div>
         <h2 class="section-title">How You Can Benefit from Custom AI Software Development</h2>
         <div class="acc-list" data-acc>
-          {benefits.map(([icon, title, text]) => (
-            <div class="acc-item">
-              <button class="acc-btn" type="button" aria-expanded="false">
-                <span class="acc-icon-box"><i class={`fa-solid ${icon}`} aria-hidden="true"></i></span>
+          {benefits.map(([icon, title, text], i) => (
+            <div class={`acc-item${i === 0 ? ' active' : ''}`}>
+              <button class="acc-btn" type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
+                <span class="acc-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[icon]} /></span>
                 <span class="acc-title">{title}</span>
-                <span class="acc-toggle" aria-hidden="true"></span>
+                <i class="acc-toggle fa-regular fa-square-plus" aria-hidden="true"></i>
               </button>
-              <div class="acc-panel">
+              <div class="acc-panel" style={i === 0 ? 'max-height:500px' : ''}>
                 <div class="acc-body">{text}</div>
               </div>
             </div>
@@ -352,7 +405,7 @@ export const prerender = true;
       <div class="service-grid">
         {steps.map(([icon, title, text]) => (
           <article class="service-card">
-            <i class={`fa-solid ${icon}`} aria-hidden="true"></i>
+            <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[icon]} />
             <h3>{title}</h3>
             <p>{text}</p>
           </article>
@@ -363,12 +416,12 @@ export const prerender = true;
     <!-- WHY CHOOSE -->
     <div class="why-section-wrap">
       <section class="why-section">
-        <div class="why-copy" style="padding-right: 440px;">
+        <div class="why-copy">
           <div class="eyebrow acc-eyebrow">Client Success Stories</div>
           <h2 class="section-title">Why Choose the Demski Group?</h2>
           <p>Many AI vendors sell one-size-fits-all tools and leave you to make them work. We build AI that fits your operations, combining custom software engineering, modern AI models, and a practical focus on business results, then support it long after launch.</p>
           <div class="testimonial">
-            <div class="quote-mark"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+            <div class="quote-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.quote} /></div>
             <blockquote>The Demski Group is great to work with! They inherited a mess with our platform and have been able to fix the bugs and make the platform more user friendly. They are also very professional and timely as well as a pleasure to work with! We have worked with Andrew Demski for all of our IT needs.</blockquote>
             <div class="testimonial-footer">
               <p>Delaine Mast<br />CEO</p>
