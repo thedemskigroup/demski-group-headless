@@ -1,0 +1,627 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactSection from '../../components/ContactSection.astro';
+export const prerender = true;
+
+const PDF_URL = '/downloads/demski-group-capabilities-deck.pdf';
+
+const stats = [
+  { value: '600+', label: 'Projects Delivered' },
+  { value: '5/5', label: 'Rating on Clutch & Google' },
+  { value: 'Top', label: 'Developer Honoree' },
+];
+
+const pillars = [
+  { icon: 'fa-shield-halved', title: 'Enterprise Rigor', text: 'Secure, compliant, and scalable architecture designed for high-availability enterprise environments.' },
+  { icon: 'fa-bolt', title: 'Speed to Execution', text: 'Rapid deployment models (Agile, DevOps, RAD) that cut project lead times without bloated hiring overhead.' },
+  { icon: 'fa-arrows-rotate', title: 'Turnkey Delivery', text: 'Full lifecycle support from UI/UX discovery and technical scoping to deployment and continuous maintenance.' },
+];
+
+const problems = [
+  { challenge: 'Disconnected Tech Stacks & Manual Data Entry', impact: 'Custom middleware, ERP/CRM bridges, and API integrations that eliminate back-office drag.' },
+  { challenge: 'Stalled Engineering Roadmaps', impact: 'Dedicated development pods that rescue stalled, high-priority projects and deliver on time.' },
+  { challenge: 'Rigid Off-the-Shelf SaaS Constraints', impact: 'Bespoke web, mobile, and cloud software engineered around your specific operational workflows.' },
+  { challenge: 'Underutilized Business Data', impact: 'Custom reporting dashboards, machine learning pipelines, and predictive decision tools.' },
+];
+
+const practices = [
+  {
+    title: 'Custom Software & Web Platforms',
+    bullets: [
+      'End-to-end bespoke web and cloud applications.',
+      'Customer self-service portals and internal employee tools.',
+      'Cross-platform architecture engineered for high concurrency and performance.',
+    ],
+  },
+  {
+    title: 'Enterprise Systems & Middleware Integration',
+    bullets: [
+      'Seamless ERP, CRM, and accounting integrations (e.g., Microsoft Dynamics 365, Salesforce).',
+      'POS system integrations, inventory tracking, and warehouse logistics software.',
+      'Legacy system modernization and desktop-to-cloud application migration.',
+    ],
+  },
+  {
+    title: 'AI, Machine Learning & Automation',
+    bullets: [
+      'Workflow and business process automation (BPA) to eliminate manual tasks.',
+      'Secure predictive analytics and automated decision engines.',
+      'Custom algorithmic modeling to unlock hidden data value.',
+    ],
+  },
+  {
+    title: 'Mobile Apps & Extended Engineering',
+    bullets: [
+      'Native iOS (Swift), Android (Kotlin), and cross-platform apps (React Native).',
+      'Dedicated staff augmentation for technical teams needing specialized capacity.',
+      'Full-lifecycle QA, automated testing, and ongoing platform maintenance.',
+    ],
+  },
+];
+
+const techStack = [
+  { label: 'Frontend', items: ['React', 'React Native', 'TypeScript', 'Next.js', 'HTML5/CSS3'] },
+  { label: 'Mobile', items: ['Swift (iOS)', 'Kotlin (Android)', 'Cross-Platform frameworks'] },
+  { label: 'Backend & API', items: ['Python', 'Node.js', '.NET Framework', 'Java', 'Go', 'PHP'] },
+  { label: 'Cloud, Data & Architecture', items: ['AWS', 'Microsoft Azure', 'Snowflake', 'SQL/NoSQL architectures', 'REST/GraphQL APIs'] },
+  { label: 'Security & Compliance', items: ['CISSP-aligned security practices', 'Enterprise data encryption', 'Public-sector/government compliance standards'] },
+];
+
+const steps = [
+  { title: 'Agile Iteration', text: 'Sprint-based delivery cycles with bi-weekly demonstrations, continuous feedback loops, and transparent task tracking.' },
+  { title: 'DevOps Excellence', text: 'Automated CI/CD pipelines, containerized deployments, and infrastructure monitoring to maintain 99.9% application uptime.' },
+  { title: 'Rapid Application Development (RAD)', text: 'Accelerated prototyping that validates core functionality and workflow design with real users before full-scale build.' },
+];
+
+const caseStudies = [
+  {
+    tag: 'Scientific & Medical Tech',
+    clients: [{ name: 'Biopac Systems', href: '/our-clients/biopac/' }],
+    impact: 'Enabled researchers and enterprise clients to perform, monitor, and record complex scientific studies online with zero platform latency.',
+    scope: 'Scalable, compliant web application development.',
+  },
+  {
+    tag: 'Platform Modernization',
+    clients: [{ name: 'Mid-Market Operations', href: '' }],
+    impact: 'Replaced unstable legacy codebases with cloud-native web architectures, eliminating operational platform crashes and user drop-off.',
+    scope: 'Desktop-to-web system migration and legacy code remediation.',
+  },
+  {
+    tag: 'Financial & Retail',
+    clients: [
+      { name: 'PNC Bank', href: '/our-clients/pnc-bank/' },
+      { name: 'Jackson Hewitt', href: '/our-clients/jackson-hewitt/' },
+      { name: 'Mister Quik', href: '/our-clients/mister-quik/' },
+    ],
+    impact: 'Unified fragmented reporting tools into centralized, real-time command dashboards.',
+    scope: 'Custom business dashboards, lead attribution, and automated operational pipelines.',
+  },
+];
+
+const testimonials = [
+  { quote: 'The Demski Group inherited a mess with our platform and have been able to fix the bugs and make the platform more user friendly. They are professional, timely, and a pleasure to work with. We trust them for all our IT needs.', name: 'Delaine Mast', role: 'CEO' },
+  { quote: 'Code quality was very good and done in a fast, efficient manner... The team produced deliverables in a timely manner and within budget.', name: 'Thariq Kara', role: 'CEO' },
+  { quote: 'We chose The Demski Group because they were easy to talk to and truly understood our vision. That first impression stuck, and we now have a long-term relationship for all upcoming dev projects.', name: 'Mickey Rowe', role: 'Operations Manager' },
+];
+
+const models = [
+  { icon: 'fa-clipboard-check', title: 'Fixed-Scope Projects', sub: '', text: 'Ideal for well-defined builds, custom app MVPs, or specific API/ERP integration sprints with predictable budgets and deliverables.' },
+  { icon: 'fa-people-group', title: 'Dedicated Engineering Pods', sub: '(Staff Augmentation)', text: 'Dedicated senior developers, QA engineers, and project managers embedded directly into your internal teams.' },
+  { icon: 'fa-screwdriver-wrench', title: 'Continuous Modernization & Maintenance', sub: '', text: 'Ongoing tier-3 technical support, security patching, performance optimization, and iterative feature development.' },
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Layout
+  title="Capabilities | The Demski Group"
+  description="Custom software and enterprise integration solutions for mid-market and enterprise businesses. Explore The Demski Group's capabilities and download our capabilities deck."
+  pageClass="page-capabilities"
+>
+
+<!-- 1. HERO -->
+<section class="cap-hero">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">Capabilities</p>
+    <h1>Custom Software &amp; Enterprise Integration Solutions</h1>
+    <p class="cap-hero__sub">Empowering mid-market and enterprise businesses through purpose-built software, seamless data integrations, and scalable engineering.</p>
+    <button type="button" class="cap-btn" data-cap-open>
+      <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Capabilities Deck (PDF)
+    </button>
+    <ul class="cap-stats">
+      {stats.map((s) => (
+        <li><span class="cap-stats__value">{s.value}</span><span class="cap-stats__label">{s.label}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- 2. WHO WE ARE -->
+<section class="cap-section">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">Who We Are</p>
+    <h2>Your On-Demand Engineering &amp; Innovation Partner</h2>
+    <p class="cap-lead">The Demski Group is a full-service software development and technology consulting firm. We partner with operational leaders, founders, and IT directors to solve complex technical bottlenecks, automate operational friction, and build revenue-generating digital products.</p>
+    <div class="cap-grid cap-grid--3">
+      {pillars.map((p) => (
+        <div class="cap-card">
+          <i class={`fa-solid ${p.icon} cap-card__icon`} aria-hidden="true"></i>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROBLEMS WE SOLVE -->
+<section class="cap-section cap-section--alt">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">Problems We Solve</p>
+    <h2>The Operational Problems We Solve</h2>
+    <div class="cap-problems">
+      <div class="cap-problems__head" aria-hidden="true">
+        <span>The Challenge</span><span>The Demski Group Impact</span>
+      </div>
+      {problems.map((p) => (
+        <div class="cap-problems__row">
+          <div class="cap-problems__challenge">
+            <span class="cap-problems__label">The Challenge</span>
+            {p.challenge}
+          </div>
+          <i class="fa-solid fa-arrow-right cap-problems__arrow" aria-hidden="true"></i>
+          <div class="cap-problems__impact">
+            <span class="cap-problems__label">The Demski Group Impact</span>
+            {p.impact}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 4. CORE CAPABILITIES -->
+<section class="cap-section">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">Practice Areas</p>
+    <h2>Core Capabilities &amp; Practice Areas</h2>
+    <div class="cap-grid cap-grid--2">
+      {practices.map((p, i) => (
+        <div class="cap-card cap-practice">
+          <span class="cap-num">{pad(i + 1)}</span>
+          <h3>{p.title}</h3>
+          <ul class="cap-bullets">
+            {p.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 5. TECHNOLOGY -->
+<section class="cap-section cap-section--alt">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">Technology</p>
+    <h2>Full-Stack Technology Ecosystem</h2>
+    <div class="cap-tech">
+      {techStack.map((row) => (
+        <div class="cap-tech__row">
+          <h3 class="cap-tech__label">{row.label}</h3>
+          <ul class="cap-tech__items">
+            {row.items.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 6. HOW WE DELIVER -->
+<section class="cap-section">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">How We Deliver</p>
+    <h2>Delivery Methodology &amp; Engineering Standards</h2>
+    <div class="cap-grid cap-grid--3">
+      {steps.map((s, i) => (
+        <div class="cap-step">
+          <span class="cap-num">{pad(i + 1)}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 7. CASE STUDIES -->
+<section class="cap-section cap-section--alt">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">Case Studies</p>
+    <h2>Proven Results &amp; Client Case Studies</h2>
+    <div class="cap-grid cap-grid--3">
+      {caseStudies.map((c, i) => (
+        <article class="cap-card cap-case">
+          <div class="cap-case__top">
+            <span class="cap-case__tag">{c.tag}</span>
+            <span class="cap-num">{pad(i + 1)}</span>
+          </div>
+          <h3>
+            {c.clients.map((cl, j) => (
+              <>
+                {cl.href ? <a href={cl.href}>{cl.name}</a> : cl.name}
+                {j < c.clients.length - 1 && ', '}
+              </>
+            ))}
+          </h3>
+          <p class="cap-case__label">Impact</p>
+          <p>{c.impact}</p>
+          <p class="cap-case__label">Scope</p>
+          <p class="cap-case__scope">{c.scope}</p>
+        </article>
+      ))}
+    </div>
+    <div class="cap-center">
+      <a href="/our-clients/" class="cap-link">See more case studies <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TESTIMONIALS -->
+<section class="cap-section">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">Testimonials</p>
+    <h2>What Industry Leaders Say</h2>
+    <div class="cap-grid cap-grid--3">
+      {testimonials.map((t) => (
+        <figure class="cap-card cap-quote">
+          <i class="fa-solid fa-quote-left cap-quote__mark" aria-hidden="true"></i>
+          <blockquote>{t.quote}</blockquote>
+          <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 9. ENGAGEMENT MODELS -->
+<section class="cap-section cap-section--alt">
+  <div class="cap-wrap">
+    <p class="cap-eyebrow">Engagement Models</p>
+    <h2>Flexible Engagement Models</h2>
+    <div class="cap-grid cap-grid--3">
+      {models.map((m) => (
+        <div class="cap-card">
+          <i class={`fa-solid ${m.icon} cap-card__icon`} aria-hidden="true"></i>
+          <h3>{m.title}{m.sub && <span class="cap-card__sub">{m.sub}</span>}</h3>
+          <p>{m.text}</p>
+        </div>
+      ))}
+    </div>
+    <div class="cap-center">
+      <button type="button" class="cap-btn" data-cap-open>
+        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Capabilities Deck (PDF)
+      </button>
+    </div>
+  </div>
+</section>
+
+<ContactSection />
+
+<!-- DOWNLOAD MODAL -->
+<dialog class="cap-modal" id="cap-modal" aria-labelledby="cap-modal-title">
+  <button type="button" class="cap-modal__close" data-cap-close aria-label="Close">
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+  <div class="cap-modal__body" data-cap-body>
+    <h2 id="cap-modal-title">Download the Capabilities Deck</h2>
+    <p>Tell us where to reach you and your download will start right away.</p>
+    <form class="cap-form" novalidate>
+      <label>Name<input type="text" name="name" autocomplete="name" /></label>
+      <label><span>Email <span class="cap-req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required /></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+      <p class="cap-form__error" data-cap-error hidden>Please enter a valid email address.</p>
+      <button type="submit" class="cap-btn cap-form__submit">Download PDF</button>
+    </form>
+  </div>
+  <div class="cap-modal__done" data-cap-done hidden>
+    <i class="fa-solid fa-circle-check cap-modal__check" aria-hidden="true"></i>
+    <h2>Your download has started</h2>
+    <p>If it didn't, <a href={PDF_URL} download>click here to download the PDF</a>.</p>
+    <button type="button" class="cap-btn" data-cap-close>Close</button>
+  </div>
+</dialog>
+
+</Layout>
+
+<style>
+  .cap-wrap { max-width: 1200px; margin: 0 auto; }
+  .cap-section { background: #fff; padding: 90px 40px; font-family: 'Outfit', sans-serif; color: #282828; }
+  .cap-section--alt { background: #faf9f5; }
+  .cap-eyebrow {
+    font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #0154b1; margin: 0 0 12px;
+  }
+  .cap-section h2 {
+    font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; line-height: 1.15;
+    margin: 0 0 40px; color: #282828;
+  }
+  .cap-lead { font-size: 19px; line-height: 1.75; max-width: 920px; margin: -16px 0 44px; }
+
+  .cap-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #f09300; color: #fff; border: none; border-radius: 6px;
+    font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 600;
+    padding: 15px 30px; cursor: pointer; text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .cap-btn:hover { background: #fff; color: #000; transform: translateY(-2px); }
+  .cap-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+  .cap-center { text-align: center; margin-top: 48px; }
+
+  /* Hero */
+  .cap-hero { background: #001629; color: #fff; padding: 100px 40px 90px; font-family: 'Outfit', sans-serif; }
+  .cap-hero .cap-eyebrow { color: #f09300; }
+  .cap-hero h1 {
+    font-size: clamp(40px, 4.6vw, 64px); font-weight: 700; line-height: 1.12;
+    margin: 0 0 22px; max-width: 900px; color: #fff;
+  }
+  .cap-hero__sub { font-size: 20px; line-height: 1.7; max-width: 760px; margin: 0 0 36px; color: rgba(255,255,255,0.85); }
+  .cap-stats {
+    list-style: none; padding: 40px 0 0; margin: 60px 0 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .cap-stats li { display: flex; flex-direction: column; gap: 6px; }
+  .cap-stats__value { font-size: clamp(40px, 4vw, 56px); font-weight: 800; color: #fff; line-height: 1; }
+  .cap-stats__label { font-size: 17px; color: rgba(255,255,255,0.75); }
+
+  /* Cards */
+  .cap-grid { display: grid; gap: 28px; }
+  .cap-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .cap-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .cap-card {
+    background: #fff; border-radius: 18px; padding: 34px 30px;
+    box-shadow: 0 4px 28px rgba(0,0,0,0.07); margin: 0;
+  }
+  .cap-section:not(.cap-section--alt) .cap-card { background: #faf9f5; box-shadow: none; }
+  .cap-card h3 { font-size: 22px; font-weight: 700; margin: 0 0 12px; line-height: 1.3; }
+  .cap-card p { font-size: 16px; line-height: 1.7; margin: 0; }
+  .cap-card__icon { font-size: 28px; color: #0154b1; margin-bottom: 18px; display: block; }
+  .cap-card__sub { display: block; font-size: 16px; font-weight: 500; color: #666; margin-top: 4px; }
+  .cap-num { font-size: 15px; font-weight: 800; color: #f09300; letter-spacing: 0.05em; }
+
+  /* Problems */
+  .cap-problems__head {
+    display: grid; grid-template-columns: 1fr 40px 1.4fr; gap: 24px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #666;
+    padding: 0 0 14px;
+  }
+  .cap-problems__head span:last-child { grid-column: 3; }
+  .cap-problems__row {
+    display: grid; grid-template-columns: 1fr 40px 1.4fr; gap: 24px; align-items: center;
+    padding: 26px 0; border-top: 1.5px solid #d8d6d0;
+  }
+  .cap-problems__challenge { font-size: 21px; font-weight: 700; line-height: 1.35; }
+  .cap-problems__arrow { color: #f09300; font-size: 22px; text-align: center; }
+  .cap-problems__impact { font-size: 17px; line-height: 1.7; }
+  .cap-problems__label { display: none; }
+
+  /* Practices */
+  .cap-practice .cap-num { display: block; margin-bottom: 10px; }
+  .cap-bullets { margin: 0; padding: 0; list-style: none; }
+  .cap-bullets li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.65; margin-bottom: 10px; }
+  .cap-bullets li::before {
+    content: ''; position: absolute; left: 4px; top: 10px;
+    width: 8px; height: 8px; border-radius: 50%; background: #0154b1;
+  }
+
+  /* Tech stack */
+  .cap-tech__row {
+    display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center;
+    padding: 22px 0; border-top: 1.5px solid #d8d6d0;
+  }
+  .cap-tech__label { font-size: 19px; font-weight: 700; margin: 0; }
+  .cap-tech__items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cap-tech__items li {
+    background: #fff; border: 1.5px solid #dfe6ef; border-radius: 999px;
+    padding: 8px 18px; font-size: 15px; font-weight: 500; color: #0a0000;
+  }
+
+  /* Steps */
+  .cap-step { border-top: 3px solid #0154b1; padding-top: 24px; }
+  .cap-step .cap-num { font-size: 40px; display: block; margin-bottom: 10px; }
+  .cap-step h3 { font-size: 22px; font-weight: 700; margin: 0 0 12px; }
+  .cap-step p { font-size: 16px; line-height: 1.7; margin: 0; }
+
+  /* Case studies */
+  .cap-case { display: flex; flex-direction: column; }
+  .cap-case__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; }
+  .cap-case__tag { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #0154b1; }
+  .cap-case h3 a { color: inherit; text-decoration: underline; text-decoration-color: #f09300; text-underline-offset: 4px; }
+  .cap-case p.cap-case__label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #888; margin: 14px 0 4px;
+  }
+  .cap-case__scope { color: #555; }
+  .cap-link { color: #0154b1; font-size: 18px; font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+  .cap-link:hover { text-decoration: underline; }
+
+  /* Testimonials */
+  .cap-quote { display: flex; flex-direction: column; }
+  .cap-quote__mark { color: #0154b1; font-size: 26px; margin-bottom: 16px; }
+  .cap-quote blockquote { margin: 0 0 22px; font-size: 16px; line-height: 1.75; flex: 1; }
+  .cap-quote figcaption { border-top: 1px solid #e3e1db; padding-top: 14px; font-size: 15px; }
+  .cap-quote figcaption span { display: block; color: #888; font-size: 14px; }
+
+  /* Modal */
+  .cap-modal {
+    box-sizing: border-box; max-width: none;
+    border: none; border-radius: 20px; padding: 44px 40px 40px; width: min(480px, calc(100vw - 32px));
+    font-family: 'Outfit', sans-serif; color: #282828; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .cap-modal::backdrop { background: rgba(0, 22, 41, 0.7); }
+  .cap-modal h2 { font-size: 26px; font-weight: 700; margin: 0 0 8px; line-height: 1.25; }
+  .cap-modal p { font-size: 16px; line-height: 1.6; margin: 0 0 22px; }
+  .cap-modal a { color: #0154b1; }
+  .cap-modal__close {
+    position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+    background: none; border: none; font-size: 22px; color: #666; cursor: pointer; border-radius: 50%;
+  }
+  .cap-modal__close:hover { background: #f0f0f0; }
+  .cap-form { display: flex; flex-direction: column; gap: 16px; }
+  .cap-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .cap-form .cap-req { color: #c0392b; }
+  .cap-form input {
+    font-family: 'Outfit', sans-serif; font-size: 16px; padding: 12px 14px;
+    border: 1.5px solid #ccc; border-radius: 8px; outline: none;
+  }
+  .cap-form input:focus { border-color: #0154b1; }
+  .cap-form input[aria-invalid="true"] { border-color: #c0392b; }
+  .cap-form__error { color: #c0392b; font-size: 14px !important; margin: -6px 0 0 !important; }
+  .cap-form__submit { justify-content: center; margin-top: 6px; }
+  .cap-form__submit:hover { background: #d98400; color: #fff; }
+  .cap-modal__done { text-align: center; }
+  .cap-modal__check { font-size: 48px; color: #2e9b4f; margin-bottom: 14px; }
+
+  @media (max-width: 1000px) {
+    .cap-grid--3 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .cap-section { padding: 64px 20px; }
+    .cap-hero { padding: 64px 20px 56px; }
+    .cap-hero__sub { font-size: 17px; }
+    .cap-btn { font-size: 16px; padding: 14px 22px; }
+    .cap-hero .cap-btn { width: 100%; justify-content: center; }
+    .cap-stats { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; padding-top: 30px; }
+    .cap-grid--2, .cap-grid--3 { grid-template-columns: 1fr; }
+    .cap-lead { font-size: 17px; }
+    .cap-problems__head { display: none; }
+    .cap-problems__row { grid-template-columns: 1fr; gap: 10px; }
+    .cap-problems__arrow { display: none; }
+    .cap-problems__label {
+      display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #888; margin-bottom: 4px;
+    }
+    .cap-problems__impact .cap-problems__label { color: #0154b1; margin-top: 6px; }
+    .cap-problems__challenge { font-size: 19px; }
+    .cap-tech__row { grid-template-columns: 1fr; gap: 12px; }
+    .cap-modal { padding: 40px 22px 26px; }
+  }
+</style>
+
+<script is:inline define:vars={{ leadEndpoint: 'https://main.d13spywfxx47ns.amplifyapp.com/api/send-lead', pdfUrl: PDF_URL }}>
+(function () {
+  var modal = document.getElementById('cap-modal');
+  if (!modal) return;
+  var form = modal.querySelector('.cap-form');
+  var body = modal.querySelector('[data-cap-body]');
+  var done = modal.querySelector('[data-cap-done]');
+  var errorEl = modal.querySelector('[data-cap-error]');
+  var submitBtn = form.querySelector('.cap-form__submit');
+  var emailInput = form.querySelector('input[name="email"]');
+  var submitted = false;
+
+  function open() {
+    if (submitted) { body.hidden = true; done.hidden = false; }
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+  }
+  function close() {
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+  }
+  document.querySelectorAll('[data-cap-open]').forEach(function (btn) { btn.addEventListener('click', open); });
+  modal.querySelectorAll('[data-cap-close]').forEach(function (btn) { btn.addEventListener('click', close); });
+  // Click on the backdrop (outside the dialog box) closes it.
+  modal.addEventListener('click', function (e) {
+    if (e.target !== modal) return;
+    var r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+  });
+
+  function startDownload() {
+    var a = document.createElement('a');
+    a.href = pdfUrl;
+    a.download = 'demski-group-capabilities-deck.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  // Same payload shape as ContactSection; resolves true/false and never rejects,
+  // so a send-lead failure never blocks the download.
+  function sendLead(name, email, phone) {
+    var trk = (window.__dgTracking && window.__dgTracking()) || {};
+    var payload = {
+      name: name,
+      email: email,
+      phone: phone,
+      company: '',
+      project_notes: 'Downloaded Capabilities Deck (PDF)',
+      cta_choice: 'Download Capabilities Deck',
+      page: location.pathname,
+      page_name: document.title,
+      gclid: trk.gclid || '', gbraid: trk.gbraid || '', wbraid: trk.wbraid || '',
+      utm_campaign: trk.utm_campaign || '', utm_medium: trk.utm_medium || '',
+      utm_source: trk.utm_source || '', utm_content: trk.utm_content || '',
+      utm_term: trk.utm_term || '',
+      fbclid: trk.fbclid || '', fbc: trk.fbc || '', fbp: trk.fbp || '', ga: trk.ga || '',
+      landing_page: trk.landing_page || '', referrer: trk.referrer || '',
+      page_url: trk.page_url || location.href || ''
+    };
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    return fetch(leadEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return !!(res.ok && data.ok);
+      });
+    }).catch(function () { return false; }).then(function (ok) {
+      if (timer) clearTimeout(timer);
+      return ok;
+    });
+  }
+
+  emailInput.addEventListener('input', function () {
+    errorEl.hidden = true;
+    emailInput.removeAttribute('aria-invalid');
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.querySelector('input[name="name"]').value.trim();
+    var email = emailInput.value.trim();
+    var phone = form.querySelector('input[name="phone"]').value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorEl.hidden = false;
+      emailInput.setAttribute('aria-invalid', 'true');
+      emailInput.focus();
+      return;
+    }
+    errorEl.hidden = true;
+    emailInput.removeAttribute('aria-invalid');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Preparing download…';
+
+    sendLead(name, email, phone).then(function (leadSent) {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'capabilities_pdf_download',
+          formName: 'Capabilities Deck Download',
+          lead_sent: leadSent
+        });
+      } catch (err) { /* tracking must never break the download */ }
+      submitted = true;
+      startDownload();
+      body.hidden = true;
+      done.hidden = false;
+    });
+  });
+})();
+</script>

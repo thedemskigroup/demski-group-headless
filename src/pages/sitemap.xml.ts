@@ -45,6 +45,7 @@ const STATIC_ROUTES = [
   '/technologies/ios/',
   '/methodologies/',
   '/careers/',
+  '/capabilities/',
   '/blog/',
   '/results/',
   '/our-clients/',
