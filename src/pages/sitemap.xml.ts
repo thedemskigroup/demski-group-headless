@@ -22,6 +22,7 @@ const STATIC_ROUTES = [
   '/services/staff-augmentation/',
   '/services/ui-ux-design/',
   '/services/web/',
+  '/solutions/ai-software-development/',
   '/solutions/business-process-automation/',
   '/solutions/crm-development/',
   '/solutions/custom-business-dashboards/',

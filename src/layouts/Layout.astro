@@ -13,6 +13,8 @@ interface Props {
   modifiedTime?: string;
   /** Extra JSON-LD documents (e.g. Yoast's graph for a post), one <script> each. */
   jsonLd?: object[];
+  /** false skips the Alex chatbot, for a page that loads a different one. */
+  chatbot?: boolean;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   publishedTime,
   modifiedTime,
   jsonLd = [],
+  chatbot = true,
 } = Astro.props;
 
 // Always express the canonical URL against the public domain, never the
@@ -452,7 +455,7 @@ const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `https://${Astro.url
     <!-- Page-level styles injected here -->
     <slot name="head" />
   </head>
-  <body class={pageClass}>
+  <body class={pageClass} data-chatbot={chatbot ? undefined : 'off'}>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W476LNT"
       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -476,7 +479,7 @@ const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `https://${Astro.url
         </div>
         <nav>
           <div class="nav-dropdown">
-            <button class="nav-trigger" type="button">Solutions ▾</button>
+            <button class="nav-trigger" type="button">Solutions <span class="nav-caret">▾</span></button>
             <div class="nav-dropdown-menu">
               <a href="/services/">Software Development Services</a>
               <a href="/solutions/sales-lead-tracking-tools/">Sales &amp; Lead Tracking</a>
@@ -498,7 +501,7 @@ const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `https://${Astro.url
           <a href="/our-clients">Our Clients</a>
           <a href="/about">About Us</a>
           <div class="nav-dropdown">
-            <button class="nav-trigger" type="button">Resources ▾</button>
+            <button class="nav-trigger" type="button">Resources <span class="nav-caret">▾</span></button>
             <div class="nav-dropdown-menu">
               <a href="/blog/">Blog</a>
               <a href="/results/">Results</a>
@@ -767,6 +770,7 @@ const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `https://${Astro.url
        measurement window but fast enough that any real user gets the widget quickly. -->
   <script>
     (function () {
+      if (document.body.dataset.chatbot === 'off') return;
       var loaded = false;
       function loadChatbot() {
         if (loaded) return;
