@@ -49,6 +49,7 @@ const STATIC_ROUTES = [
   '/results/',
   '/our-clients/',
   '/contact-us/',
+  '/schedule-intro-call/',
   '/privacy-policy/',
   '/software-cost-calculator/',
   '/calculator-form/',
