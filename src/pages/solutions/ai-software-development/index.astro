@@ -60,6 +60,44 @@ export const prerender = true;
   <!-- LeadTrap chatbot (Erin), the same snippet and partner ID as the WordPress dev page. Replaces the site's Alex widget on this page only. -->
   <link rel="dns-prefetch" href="https://app.leadtrap.ai" slot="head" />
   <script is:inline slot="head">
+    /* Pin Erin's greeting panel to the BUBBLE design (small avatar, "Online · Just now",
+       bordered question, Yes/No side by side), as on dev.
+       LeadTrap A/B tests four designs (CARD:25, SPLIT:25, BUBBLE:25, COMPACT:25 in its
+       config) and picks one on every load from an FNV-1a hash of the visitor ID kept in
+       localStorage "leadtrapUniqueId": hash % 100 in 50..74 means BUBBLE. So before
+       loading LeadTrap, keep the visitor's ID if it already lands there, otherwise give
+       them a new random ID that does. IDs stay unique per visitor. If LeadTrap changes
+       its variant list or hashing, this stops pinning and Erin goes back to random. */
+    ;(function (partnerId) {
+      var KEY = 'leadtrapUniqueId', TTL = 5184e6;
+      function pct(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return (h >>> 0) % 100;
+      }
+      function isBubble(id) {
+        var n = pct(id + ':' + partnerId + ':engagementPanelDesign:arm');
+        return n >= 50 && n < 75;
+      }
+      function uuid() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+        });
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && typeof saved.id === 'string' && typeof saved.ts === 'number' &&
+            Date.now() - saved.ts <= TTL && isBubble(saved.id)) return;
+        var id;
+        for (var i = 0; i < 200; i++) { id = uuid(); if (isBubble(id)) break; }
+        localStorage.setItem(KEY, JSON.stringify({ id: id, ts: Date.now() }));
+        // Forget this tab's old assignment so LeadTrap reports the new one.
+        sessionStorage.removeItem('leadtrap:ab_sent');
+        sessionStorage.removeItem('leadTrapState');
+      } catch (e) { /* storage blocked: LeadTrap picks a design as usual */ }
+    })('ca3bcd02-c925-48d7-b74c-30cb542354f7');
+
     ;(function (leadtrap) {
       (window.leadtrap) || (window.leadtrap = {});
       document.head.appendChild(
