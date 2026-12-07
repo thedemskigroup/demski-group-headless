@@ -13,8 +13,6 @@ interface Props {
   modifiedTime?: string;
   /** Extra JSON-LD documents (e.g. Yoast's graph for a post), one <script> each. */
   jsonLd?: object[];
-  /** false skips the Alex chatbot, for a page that loads a different one. */
-  chatbot?: boolean;
 }
 
 const {
@@ -27,7 +25,6 @@ const {
   publishedTime,
   modifiedTime,
   jsonLd = [],
-  chatbot = true,
 } = Astro.props;
 
 // Always express the canonical URL against the public domain, never the
@@ -455,7 +452,7 @@ const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `https://${Astro.url
     <!-- Page-level styles injected here -->
     <slot name="head" />
   </head>
-  <body class={pageClass} data-chatbot={chatbot ? undefined : 'off'}>
+  <body class={pageClass}>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W476LNT"
       height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -770,7 +767,6 @@ const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `https://${Astro.url
        measurement window but fast enough that any real user gets the widget quickly. -->
   <script>
     (function () {
-      if (document.body.dataset.chatbot === 'off') return;
       var loaded = false;
       function loadChatbot() {
         if (loaded) return;
