@@ -1,15 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-// Google Calendar appointment schedule. Swap this URL to change the booking page.
-const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3loQplPyCXe28FPP0trIgOCmhJqwKCXka1x3uCkblaAFtklpetKpkyi6glNBGxVR8jpOQenySG?gv=true';
+// Calendly event page. Swap this URL to change the booking page.
+const BOOKING_URL = 'https://calendly.com/demskigroup/software-partner';
 
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 ---
 
 <Layout
   title="Schedule an Intro Call – The Demski Group"
-  description="Book a free 45-minute intro call with The Demski Group. Pick a time that works for you and meet our team over Google Meet to talk through your software project."
+  description="Book a free 30-minute intro call with The Demski Group. Pick a time that works for you and meet our team on a video call to talk through your software project."
   pageClass="sic-page"
 >
 <style slot="head">
@@ -50,13 +50,14 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-
   max-width: 1650px;
   margin: 0 auto;
 }
+/* Calendly's widget.js resizes the iframe to its content (data-resize),
+   so the min-height only reserves space while it loads. */
 .sic-frame {
-  display: block;
   width: 100%;
-  height: 820px;
-  border: 0;
-  background: #ffffff;
+  min-width: 320px;
+  min-height: 660px;
 }
+.sic-frame iframe { display: block; }
 .sic-fallback {
   font-family: 'Outfit', sans-serif;
   font-size: 16px;
@@ -77,31 +78,26 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=3600, stale-while-
   .sic-hero h1 { font-size: 42px; line-height: 1.32; text-align: center; }
   .sic-hero-sub { text-align: center; }
   .sic-booking { padding: 0 32px 64px; }
-  .sic-frame { height: 1200px; }
 }
 @media (max-width: 600px) {
   .sic-hero { padding: 44px 20px 24px; }
   .sic-hero h1 { font-size: 34px; }
   .sic-hero-sub { font-size: 18px; }
   .sic-booking { padding: 0 12px 48px; }
-  .sic-frame { height: 1500px; }
 }
 </style>
 
 <section class="sic-hero">
   <div class="sic-hero-inner">
     <h1>Schedule an Intro Call</h1>
-    <p class="sic-hero-sub">Pick a time for a 45 minute Google Meet with our team.</p>
+    <p class="sic-hero-sub">Pick a time for a 30 minute video call with our team.</p>
   </div>
 </section>
 
 <section class="sic-booking">
   <div class="sic-booking-inner">
-    <iframe
-      class="sic-frame"
-      src={BOOKING_URL}
-      title="Book an intro call with The Demski Group"
-    ></iframe>
+    <div class="calendly-inline-widget sic-frame" data-url={BOOKING_URL} data-resize="true"></div>
+    <script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
     <p class="sic-fallback">
       <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Open the booking page in a new tab</a>
     </p>
