@@ -783,6 +783,7 @@ const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `https://${Astro.url
         s.async = true;
         s.setAttribute('data-bot-name', 'Alex');
         s.setAttribute('data-bot-title', 'The Demski Group');
+        s.setAttribute('data-calendly', 'https://calendly.com/demskigroup/software-partner');
         document.body.appendChild(s);
         events.forEach(function (e) { window.removeEventListener(e, loadChatbot, { passive: true }); });
       }
