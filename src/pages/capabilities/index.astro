@@ -317,7 +317,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <h2 id="cap-modal-title">Download the Capabilities Deck</h2>
     <p>Tell us where to reach you and your download will start right away.</p>
     <form class="cap-form" novalidate>
-      <label>Name<input type="text" name="name" autocomplete="name" /></label>
+      <label><span>Name <span class="cap-req" aria-hidden="true">*</span></span><input type="text" name="name" autocomplete="name" required /></label>
       <label><span>Email <span class="cap-req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required /></label>
       <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
       <p class="cap-form__error" data-cap-error hidden>Please enter a valid email address.</p>
@@ -519,6 +519,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   var done = modal.querySelector('[data-cap-done]');
   var errorEl = modal.querySelector('[data-cap-error]');
   var submitBtn = form.querySelector('.cap-form__submit');
+  var nameInput = form.querySelector('input[name="name"]');
   var emailInput = form.querySelector('input[name="email"]');
   var submitted = false;
 
@@ -587,6 +588,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     });
   }
 
+  nameInput.addEventListener('input', function () {
+    errorEl.hidden = true;
+    nameInput.removeAttribute('aria-invalid');
+  });
+
   emailInput.addEventListener('input', function () {
     errorEl.hidden = true;
     emailInput.removeAttribute('aria-invalid');
@@ -594,10 +600,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = form.querySelector('input[name="name"]').value.trim();
+    var name = nameInput.value.trim();
     var email = emailInput.value.trim();
     var phone = form.querySelector('input[name="phone"]').value.trim();
+    if (!name) {
+      errorEl.textContent = 'Please enter your name.';
+      errorEl.hidden = false;
+      nameInput.setAttribute('aria-invalid', 'true');
+      nameInput.focus();
+      return;
+    }
+    nameInput.removeAttribute('aria-invalid');
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorEl.textContent = 'Please enter a valid email address.';
       errorEl.hidden = false;
       emailInput.setAttribute('aria-invalid', 'true');
       emailInput.focus();
