@@ -191,7 +191,8 @@ html { overflow-x: hidden; }
   width: 100%;
   height: 375px;
   object-fit: cover;
-  object-position: center center;
+  /* Headshots are cropped to the same head height, so anchor them to the top */
+  object-position: center top;
   display: block;
   border-radius: 25px;
 }
@@ -416,18 +417,25 @@ html { overflow-x: hidden; }
   line-height: 1.75;
   max-width: 100%;
 }
+/* Team photo: a 4:3 box inside the column (same right margin as the left
+   padding), vertically centred against the heading, paragraph and dark card.
+   The box keeps the old 611px height so the review cards don't move.
+   object-fit: cover only trims the photo's side edges and never distorts it. */
 .clients-say-right {
   flex: 1;
-  overflow: hidden;
-  margin-right: -9999px;
-  padding-right: 9999px;
+  height: 611px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 140px max(36px, calc((100vw - 1368px) / 2 + 36px)) 0 0;
 }
 .clients-say-right img {
   width: 100%;
-  height: 611px;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: 40% center;
-  border-radius: 25px 0 0 25px;
+  object-position: center center;
+  border-radius: 25px;
   display: block;
 }
 /* review cards animation */
@@ -903,12 +911,27 @@ html { overflow-x: hidden; }
   .projects-main-row { grid-template-columns: 1fr; }
   .projects-side-grid { grid-template-columns: repeat(2, 1fr); }
   .projects-bottom-row { grid-template-columns: repeat(2, 1fr); }
+  /* Headshots: 4:5 frame below desktop, as on the live page */
+  .team-photo-item img { height: auto; aspect-ratio: 4 / 5; }
+  /* What Our Clients Say, tablet: heading, paragraph, full-width team photo
+     (uncropped 3:2), then the cards below it with no overlap */
+  .clients-say-top { flex-direction: column; padding: 0 20px; gap: 20px; margin-bottom: 0; }
+  .clients-say-left { flex: none; width: 100%; padding-top: 0; margin-top: 0; }
+  .clients-say-right { flex: none; width: 100%; height: auto; display: block; padding: 0; }
+  .clients-say-right img { aspect-ratio: 3 / 2; }
+  .reviews-grid { max-width: none; margin: 20px 0 0; padding: 0 20px; gap: 20px; transform: none; }
+  .reviews-grid .rc,
+  .reviews-grid .rc:not(:first-child),
+  .reviews-grid .rc:nth-child(even),
+  .reviews-grid .rc:nth-child(odd):not(:first-child) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .reviews-grid .rc:not(:first-child) { padding: 28px 32px 22px; }
 }
 @media (max-width: 900px) {
-  .clients-say-top { flex-direction: column; padding: 0 24px; gap: 32px; }
-  .clients-say-right { flex: none; width: 100%; }
-  .clients-say-right img { height: 260px; }
-  .reviews-grid { grid-template-columns: 1fr; padding: 0 24px; }
+  .reviews-grid { grid-template-columns: 1fr; }
   .about-brands-wrap { flex-direction: column; top: -40px; }
   .about-brands-label { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.25); padding: 20px 24px; min-width: unset; }
   .about-brands-logo { padding: 16px 24px; justify-content: center; }
@@ -933,7 +956,7 @@ html { overflow-x: hidden; }
   .mission-inner h2 { font-size: 28px; }
   .mission-inner p { font-size: 15px; }
   .team-photos-wrap { grid-template-columns: 1fr 1fr; gap: 31px; }
-  .team-photo-item img { height: 375px; }
+  .team-photo-item img { height: auto; aspect-ratio: 4 / 5; }
   .exp-team-wrap h2 { font-size: 26px; }
   .exp-team-wrap p { font-size: 15px; }
   .projects-section { padding: 60px 16px; }
@@ -942,9 +965,9 @@ html { overflow-x: hidden; }
   .projects-bottom-row { grid-template-columns: 1fr 1fr; }
   .clients-say-section { padding: 60px 0 60px; }
   .clients-say-left h2 { font-size: 28px; }
-  .clients-say-top { gap: 0 !important; margin-bottom: 0 !important; }
+  .clients-say-top { padding: 0 24px; gap: 20px !important; margin-bottom: 0 !important; }
   .clients-say-left { padding-top: 0 !important; margin-top: 0 !important; }
-  .clients-say-right { display: none !important; }
+  /* Team photo shows on mobile too, under the intro paragraph */
   .reviews-grid {
     grid-template-columns: 1fr !important;
     gap: 16px;
@@ -1072,19 +1095,19 @@ html { overflow-x: hidden; }
   <div class="team-photos-wrap">
         <div class="team-member-wrap">
           <div class="team-photo-item">
-            <img src="/wp-content/uploads/2024/07/Andrew-2x-2.png" alt="Andrew Demski" width="1024" height="1024" loading="lazy" decoding="async" />
+            <img src="/wp-content/uploads/2026/12/andrew-demski-headshot-web-edited-683x1024.jpg" alt="Andrew Demski" width="683" height="1024" loading="lazy" decoding="async" />
           </div>
           <div class="team-photo-name">Andrew Demski</div>
         </div>
         <div class="team-member-wrap">
           <div class="team-photo-item">
-            <img src="/wp-content/uploads/2024/07/Color-Profile-Pic-1024x954.jpg" alt="Richard Armstrong" width="1024" height="954" loading="lazy" decoding="async" />
+            <img src="/wp-content/uploads/2026/12/richard-armstrong-headshot-web-edited-683x1024.jpg" alt="Richard Armstrong" width="683" height="1024" loading="lazy" decoding="async" />
           </div>
           <div class="team-photo-name">Richard Armstrong</div>
         </div>
         <div class="team-member-wrap">
           <div class="team-photo-item">
-            <img src="/wp-content/uploads/2024/07/Aaron-1-769x1024.jpg" alt="Aaron Demski" width="769" height="1024" loading="lazy" decoding="async" />
+            <img src="/wp-content/uploads/2026/12/aaron-demski-headshot-edited-683x1024.jpg" alt="Aaron Demski" width="683" height="1024" loading="lazy" decoding="async" />
           </div>
           <div class="team-photo-name">Aaron Demski</div>
         </div>
@@ -1171,7 +1194,7 @@ html { overflow-x: hidden; }
       <p>We take pride in delivering innovative software solutions that drive real results. From startups to enterprises, our clients trust us to bring their ideas to life with cutting-edge technology and seamless execution. But don't just take our word for it—see what our clients have to say about working with us! Their testimonials reflect our commitment to excellence, collaboration, and delivering beyond expectations.</p>
     </div>
     <div class="clients-say-right">
-      <img src="/wp-content/uploads/2024/08/selective-focus-of-happy-art-editor-looking-at-com-2023-11-27-05-36-48-utc-1024x683.webp" alt="Happy clients" width="1024" height="683" loading="lazy" decoding="async" />
+      <img src="/wp-content/uploads/2026/12/demski-team-photo-web-1024x682.jpg" srcset="/wp-content/uploads/2026/12/demski-team-photo-web-1024x682.jpg 1024w, /wp-content/uploads/2026/12/demski-team-photo-web-1536x1024.jpg 1536w" sizes="(max-width: 1024px) 100vw, 600px" alt="The Demski Group team" width="1024" height="682" loading="lazy" decoding="async" />
     </div>
   </div>
 
