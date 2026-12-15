@@ -4,6 +4,8 @@ import ContactSection from '../../components/ContactSection.astro';
 export const prerender = true;
 
 const PDF_URL = '/downloads/demski-group-capabilities-deck.pdf';
+const PREVIEW_URL = '/downloads/capabilities-deck-preview-1200.webp';
+const PREVIEW_URL_SMALL = '/downloads/capabilities-deck-preview-640.webp';
 
 const stats = [
   { value: '600+', label: 'Projects Delivered' },
@@ -125,6 +127,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <p class="cap-eyebrow">Capabilities</p>
     <h1>Custom Software &amp; Enterprise Integration Solutions</h1>
     <p class="cap-hero__sub">Empowering mid-market and enterprise businesses through purpose-built software, seamless data integrations, and scalable engineering.</p>
+    <button type="button" class="cap-preview" data-cap-open aria-label="Preview of the Capabilities Deck. Download the full deck (PDF)">
+      <img
+        src={PREVIEW_URL}
+        srcset={`${PREVIEW_URL_SMALL} 640w, ${PREVIEW_URL} 1200w`}
+        sizes="(max-width: 768px) 100vw, 460px"
+        width="1200" height="675"
+        alt="First page of The Demski Group Capabilities Deck"
+        fetchpriority="high"
+      />
+      <span class="cap-preview__badge"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> 10-page PDF</span>
+    </button>
     <button type="button" class="cap-btn" data-cap-open>
       <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Capabilities Deck (PDF)
     </button>
@@ -367,6 +380,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
     margin: 0 0 22px; max-width: 900px; color: #fff;
   }
   .cap-hero__sub { font-size: 20px; line-height: 1.7; max-width: 760px; margin: 0 0 36px; color: rgba(255,255,255,0.85); }
+  .cap-preview {
+    display: block; position: relative; width: 100%; max-width: 460px; margin: 0 0 24px;
+    padding: 0; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; overflow: hidden;
+    background: #0f1c36; cursor: pointer; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .cap-preview img { display: block; width: 100%; height: auto; }
+  .cap-preview:hover, .cap-preview:focus-visible {
+    transform: translateY(-3px); border-color: #f09300; box-shadow: 0 22px 48px rgba(0,0,0,0.45);
+  }
+  .cap-preview:focus-visible { outline: 2px solid #f09300; outline-offset: 3px; }
+  .cap-preview__badge {
+    position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,22,41,0.85); color: #fff; font-family: 'Outfit', sans-serif;
+    font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 4px;
+  }
   .cap-stats {
     list-style: none; padding: 40px 0 0; margin: 60px 0 0;
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
